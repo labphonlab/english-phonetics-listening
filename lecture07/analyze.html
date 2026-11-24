@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F6F64">
+<title>弱形・短縮形を話して練習（音声分析つき）</title>
+<link rel="stylesheet" href="../speak/speak.css?v=8a97faea">
+</head>
+<body>
+<header><p>英語音声学　第7回</p><h1>弱形・短縮形を話して練習（音声分析つき）</h1></header>
+<main>
+<div class="banner" id="inapp" hidden></div>
+<div id="list-view">
+ <div class="card">
+  <p>項目をタップすると練習画面が開きます。<b>「お手本のあとに言う」</b>を押すと、お手本が流れ、終わると自動で録音が始まります。言い終わると録音が止まり、自分の声が流れます。<b>何回でも</b>録り直せます。<b>比べる</b>でお手本と自分の声を続けて聞きましょう。波形・声紋・声の高さ（F0）と強さの図で、お手本と自分の声を同じ時間目盛りで見比べられます。</p>
+  <p class="sub">録音はこのスマホの中だけで使います。送信するのは、課題で「決定」して「提出する」を押した録音だけです。静かな場所で、スマホを口から20 cmほど離して録音してください。</p>
+  <p class="summary" id="summary"></p>
+ </div>
+ <div class="card task" id="task" hidden>
+  <h2 style="margin-top:0"><span class="no">課題</span>第7回 弱形・短縮形の発音課題</h2>
+  <p>「課題」の印がある <b>11</b> 項目を、納得いくまで練習してください。各項目で<b>「この録音に決定」</b>を押し、全部決めたらここで<b>提出</b>します。決定した録音はこのスマホに残るので、何日かに分けてもかまいません。</p>
+  <div class="banner" id="t-demo" hidden>送信先が未設定のため、いまはお試し表示です（録音は送られません）。</div>
+  <p class="taskprog" id="t-prog"></p>
+  <div class="bar"><i id="t-bar"></i></div>
+  <button class="btn2 block" id="t-next" type="button">次の未決定の課題へ →</button>
+  <p class="sent" id="t-sent" hidden></p>
+  <label for="sid">学籍番号</label>
+  <input id="sid" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：24A0001">
+  <label for="nm">氏名</label>
+  <input id="nm" autocomplete="name" placeholder="例：目白 花子">
+  <p class="err" id="t-err"></p>
+  <button class="main" id="t-send" type="button">提出する</button>
+  <div id="t-progress" hidden><div class="bar"><i id="t-sbar"></i></div><p class="sub" id="t-label"></p></div>
+ </div>
+ <div id="list"></div>
+ <p class="sub"><a href="speak.html" style="color:inherit;font-weight:700">図を出さない練習ページへ →</a>　｜　<a href="index.html" style="color:inherit">聞いて練習（第7回）へ</a></p>
+</div>
+<div id="item-view" hidden>
+ <div class="topbar"><button class="linkish" id="i-back" type="button">← 一覧</button><span class="count" id="i-count"></span></div>
+ <p class="secname" id="i-sec"></p>
+ <div class="card prompt"><p class="ctx" id="i-ctx" hidden></p><div class="text" id="i-text" lang="en"></div><p class="note" id="i-note" hidden></p></div>
+ <div class="check" id="i-check" hidden></div>
+ <button class="repeat" id="b-repeat" type="button"><i>▶ ●</i><span>お手本のあとに言う（自動で録音）</span></button>
+ <div class="ctrl">
+  <button id="b-model" type="button"><i>▶</i><span>お手本</span></button>
+  <button id="b-rec" class="rec" type="button"><i>●</i><span>録音</span></button>
+  <button id="b-self" type="button" disabled><i>▶</i><span>自分</span></button>
+  <button id="b-both" type="button" disabled><i>⇄</i><span>比べる</span></button>
+ </div>
+ <div class="meter" id="meter"><i></i></div>
+ <p class="msg" id="rec-msg" aria-live="polite"></p>
+ <div class="card decide" id="decide" hidden>
+  <p class="dlab">課題：提出する録音</p>
+  <p id="dec-state"></p>
+  <div class="row2"><button class="btn2 primary" id="b-decide" type="button">この録音に決定</button><button class="btn2" id="b-dplay" type="button" hidden>▶ 決定した録音</button></div>
+  <p class="sub" id="dec-rest"></p>
+  <button class="linkish" id="b-dnext" type="button">次の未決定の課題へ →</button>
+ </div>
+ <div class="tabs" id="tabs"><button type="button" data-view="wave">波形</button><button type="button" data-view="spec">声紋</button><button type="button" data-view="pitch">高さ（F0）・強さ</button></div>
+ <div class="plot" id="row-model"><div class="lab"><span>お手本</span><span id="d-model"></span></div><div class="cv"><canvas id="c-model"></canvas><div class="ph" id="ph-model" hidden></div></div></div>
+ <div class="plot"><div class="lab"><span>あなた</span><span id="d-self"></span></div><div class="cv"><canvas id="c-self"></canvas><div class="ph" id="ph-self" hidden></div></div></div>
+ <p class="legend" id="legend"></p>
+ <div class="card rate"><p>自己評価</p><div id="rate">
+  <button type="button" data-v="0"><b>0</b><span>まだ難しい</span></button>
+  <button type="button" data-v="1"><b>1</b><span>意識すればできる</span></button>
+  <button type="button" data-v="2"><b>2</b><span>安定してできる</span></button></div></div>
+ <div class="navrow"><button id="i-prev" type="button">← 前へ</button><button id="i-next" type="button">次へ →</button></div>
+</div>
+</main>
+<footer id="credits">
+<h2>お手本の音声の出典</h2>
+<p>お手本は Wikimedia Commons（Lingua Libre を含む）で公開されている録音です。授業用に前後の無音を切り、音量をそろえて MP3 にしました。CC BY-SA の録音を加工した音声は、同じライセンスで利用できます。話者名から Commons の元ファイルに移れます。</p>
+<details><summary>一覧を開く（19 件）</summary>
+<table><tbody>
+<tr><td>the u</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-the-unstressed.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>a u</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-a-unstressed.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>than u</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-than-unstressed.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>was u</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-was-unstressed.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>for u</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-for-unstressed.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>them u</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-them-unstressed.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>you u</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-you_unstressed.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>your u</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-your_unstressed.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>I ll</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-I&#x27;ll.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>you d</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-you&#x27;d.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>she s</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-she&#x27;s.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>we re</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-we&#x27;re.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>won t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-won&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>can t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-can&#x27;t.ogg">Dvortygirl</a></td><td>Public domain</td></tr>
+<tr><td>doesn t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-doesn&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>shouldn t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-shouldn&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>gonna</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-gonna.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>wanna</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-wanna.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>gotta</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-gotta.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+</tbody></table></details>
+<p>ページ：英語音声学（目白大学）授業資料</p>
+</footer>
+<script src="../config.js"></script>
+<script src="../speak/core.js?v=220c540e"></script>
+<script src="../speak/practice.js?v=409b336c"></script>
+<script>SP.practice({"page": "l07", "view": "pitch", "sections": [{"title": "弱形で言う", "lead": "お手本は同じ話者が弱く読んだ語です。母音を [ə] に近づけ、短く言います。強形に戻さないこと（教科書 2.2・2.3）。", "items": [{"id": "the", "html": "the", "text": "the", "note": "弱形 [ðə]", "ctx": "", "check": "子音の前の弱形 [ðə]。[ðiː] にしない", "model": "audio/us_the_u.mp3", "task": true, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "a", "html": "a", "text": "a", "note": "弱形 [ə]", "ctx": "", "check": "[ə]。[eɪ] にしない", "model": "audio/us_a_u.mp3", "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "than", "html": "than", "text": "than", "note": "弱形 [ðən]", "ctx": "", "check": "[ðən]。母音が [æ] に戻らない", "model": "audio/us_than_u.mp3", "task": true, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "was", "html": "was", "text": "was", "note": "弱形 [wəz]", "ctx": "", "check": "[wəz]", "model": "audio/us_was_u.mp3", "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "for", "html": "for", "text": "for", "note": "弱形 [fə˞]", "ctx": "", "check": "[fə˞]。[fɔːr] にしない", "model": "audio/us_for_u.mp3", "task": true, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "them", "html": "them", "text": "them", "note": "弱形 [ðəm]", "ctx": "", "check": "[ðəm]", "model": "audio/us_them_u.mp3", "task": true, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "you", "html": "you", "text": "you", "note": "弱形 [jə]", "ctx": "", "check": "[jə]。[juː] と伸ばさない", "model": "audio/us_you_u.mp3", "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "your", "html": "your", "text": "your", "note": "弱形 [jə˞]", "ctx": "", "check": "[jə˞]", "model": "audio/us_your_u.mp3", "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}]}, {"title": "短縮形を一続きに", "lead": "アポストロフィ以後を独立した一音節にしません。前の語末から滑らかに。won't・can't は母音も変わります（教科書 2.6・3.8）。", "items": [{"id": "i-ll", "html": "I&#x27;ll", "text": "I'll", "note": "I will", "ctx": "", "check": "/aɪl/。will を一語分の長さで足さない", "model": "audio/us_I_ll.mp3", "task": true, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "you-d", "html": "you&#x27;d", "text": "you'd", "note": "you would / had", "ctx": "", "check": "/juːd/。最後の [d] だけ残す", "model": "audio/us_you_d.mp3", "task": true, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "she-s", "html": "she&#x27;s", "text": "she's", "note": "she is / has", "ctx": "", "check": "/ʃiːz/", "model": "audio/us_she_s.mp3", "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "we-re", "html": "we&#x27;re", "text": "we're", "note": "we are", "ctx": "", "check": "GA /wɪr/", "model": "audio/us_we_re.mp3", "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "won-t", "html": "won&#x27;t", "text": "won't", "note": "will not", "ctx": "", "check": "/woʊnt/。will の母音 [ɪ] と違う", "model": "audio/us_won_t.mp3", "task": true, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "can-t", "html": "can&#x27;t", "text": "can't", "note": "cannot", "ctx": "", "check": "GA /kænt/。can の弱形 [kən] と区別できる", "model": "audio/us_can_t.mp3", "task": true, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "doesn-t", "html": "doesn&#x27;t", "text": "doesn't", "note": "does not", "ctx": "", "check": "/ˈdʌz.ənt/。2音節", "model": "audio/us_doesn_t.mp3", "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "shouldn-t", "html": "shouldn&#x27;t", "text": "shouldn't", "note": "should not", "ctx": "", "check": "/ˈʃʊdnt/", "model": "audio/us_shouldn_t.mp3", "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}]}, {"title": "口語の縮約", "lead": "gonna は be going to ＋ 動詞のときだけ（教科書 2.9）。", "items": [{"id": "gonna", "html": "gonna", "text": "gonna", "note": "going to", "ctx": "", "check": "/ˈɡʌn.ə/", "model": "audio/us_gonna.mp3", "task": true, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "wanna", "html": "wanna", "text": "wanna", "note": "want to", "ctx": "", "check": "/ˈwɑː.nə/", "model": "audio/us_wanna.mp3", "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}, {"id": "gotta", "html": "gotta", "text": "gotta", "note": "(have) got to", "ctx": "", "check": "/ˈɡɑː.tə/", "model": "audio/us_gotta.mp3", "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 6}]}, {"title": "文の中で", "lead": "お手本の録音はありません。*太字*が強く読む語、ほかは弱く短く。内容語の卓立を保ち、機能語を周りへつなぎます（教科書 3.1・3.2）。", "items": [{"id": "i-know-you-like-it", "html": "I <b class=\"st\">know</b> you <b class=\"st\">like</b> it.", "text": "I know you like it.", "note": "", "ctx": "", "check": "you は [jə] で弱く", "model": null, "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}, {"id": "where-s-your-car", "html": "<b class=\"st\">Where&#x27;s</b> your <b class=\"st\">car</b>?", "text": "Where's your car?", "note": "", "ctx": "", "check": "your は [jə˞]", "model": null, "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}, {"id": "call-him-back", "html": "<b class=\"st\">Call</b> him <b class=\"st\">back</b>!", "text": "Call him back!", "note": "", "ctx": "", "check": "him は [ɪm]。[h] を落とす", "model": null, "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}, {"id": "what-s-she-saying", "html": "<b class=\"st\">What&#x27;s</b> she <b class=\"st\">say</b>ing?", "text": "What's she saying?", "note": "", "ctx": "", "check": "she は [ʃi] で弱く", "model": null, "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}, {"id": "there-was-no-answer", "html": "There was <b class=\"st\">no</b> <b class=\"st\">an</b>swer.", "text": "There was no answer.", "note": "", "ctx": "", "check": "was は [wəz]", "model": null, "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}, {"id": "you-can-trust-him", "html": "You can <b class=\"st\">trust</b> him.", "text": "You can trust him.", "note": "", "ctx": "", "check": "can は [kən]、him は [ɪm]", "model": null, "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}, {"id": "the-play-ll-begin-soon", "html": "The <b class=\"st\">play&#x27;ll</b> be<b class=\"st\">gin</b> <b class=\"st\">soon</b>.", "text": "The play'll begin soon.", "note": "", "ctx": "", "check": "play'll は一続きに。will を足さない", "model": null, "task": true, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}, {"id": "i-knew-you-d-come", "html": "I <b class=\"st\">knew</b> you&#x27;d <b class=\"st\">come</b>.", "text": "I knew you'd come.", "note": "", "ctx": "", "check": "you'd は [juːd]。[d] だけ残す", "model": null, "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}, {"id": "you-should-ve-told-him", "html": "You <b class=\"st\">should&#x27;ve</b> <b class=\"st\">told</b> him.", "text": "You should've told him.", "note": "", "ctx": "", "check": "should've は [ˈʃʊdəv]。「シュッドヴ」にしない", "model": null, "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}, {"id": "i-can-t-stand-it", "html": "I <b class=\"st\">can&#x27;t</b> <b class=\"st\">stand</b> it.", "text": "I can't stand it.", "note": "", "ctx": "", "check": "can't の [t] は閉じるだけでよい。否定の手がかり（母音・長さ）は残す", "model": null, "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}]}, {"title": "強形を選ぶ", "lead": "お手本の録音はありません。同じ機能語を、弱形と強形（太字）で読み分けます（教科書 3.3・3.7・3.11）。", "items": [{"id": "i-spoke-to-him", "html": "I <b class=\"st\">spoke</b> to him.", "text": "I spoke to him.", "note": "", "ctx": "", "check": "非対比：to は弱形 [tə]", "model": null, "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}, {"id": "i-said-to-him-not-about-him", "html": "I said <b class=\"st\">TO</b> him, not <b class=\"st\">ABOUT</b> him.", "text": "I said TO him, not ABOUT him.", "note": "", "ctx": "", "check": "対比：to・about が強形。to は [tuː]", "model": null, "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}, {"id": "can-you-come-yes-i-can", "html": "<b class=\"st\">Can</b> you come? — Yes, I <b class=\"st\">CAN</b>.", "text": "Can you come? — Yes, I CAN.", "note": "", "ctx": "", "check": "単独の応答：can は強形 [kæn]", "model": null, "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}, {"id": "is-she-coming-yes-she-is", "html": "Is she coming? — Yes, she <b class=\"st\">IS</b>.", "text": "Is she coming? — Yes, she IS.", "note": "", "ctx": "", "check": "× she's。is が強形", "model": null, "task": true, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}, {"id": "who-did-you-give-it-to", "html": "Who did you give it <b class=\"st\">TO</b>?", "text": "Who did you give it TO?", "note": "", "ctx": "", "check": "文末の前置詞は強形 [tuː]", "model": null, "task": false, "area": "機能語を弱く・短縮形を一続きに", "maxSec": 8}]}], "task": {"testId": "l07-task", "title": "第7回 弱形・短縮形の発音課題"}, "analysis": true});</script>
+</body></html>

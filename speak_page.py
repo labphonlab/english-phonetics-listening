@@ -20,7 +20,7 @@ LIC_URL = {"CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/deed.
            "CC0": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja", "Public domain": ""}
 
 AREA = {3: "重要な音素対立を保つ", 4: "母音挿入を必要に応じて抑える", 5: "語強勢と弱音節を対照させる",
-        6: "文の卓立とリズム", "focus": "文脈に合う核を置く"}
+        6: "文の卓立とリズム", 7: "機能語を弱く・短縮形を一続きに", "focus": "文脈に合う核を置く"}
 
 
 def P(text, check, model=None, note="", ctx="", sec=None):
@@ -275,7 +275,71 @@ L6["task"] = ["PIECE of CAKE", "NOW and THEN", "of COURSE", "good MORNing", "COM
               "I sent the report yesterday.|Q: Who sent the report yesterday?", "I SENT the report yesterday.|Q: Did you lose the report yesterday?",
               "I sent the rePORT yesterday.|Q: Did you send the letter yesterday?", "I sent the report YESterday.|Q: Did you send the report today?"]
 
-LECTURES = {3: L3, 4: L4, 5: L5, 6: L6}
+# ---------------------------------------------------------------- 第7回 弱形・短縮形
+L7 = {
+    "lecture": "第7回", "topic": "弱形・短縮形", "view": "pitch",
+    "sections": [
+        ("弱形で言う", "お手本は同じ話者が弱く読んだ語です。母音を [ə] に近づけ、短く言います。強形に戻さないこと（教科書 2.2・2.3）。", [
+            P("the", "子音の前の弱形 [ðə]。[ðiː] にしない", "us_the_u", "弱形 [ðə]"),
+            P("a", "[ə]。[eɪ] にしない", "us_a_u", "弱形 [ə]"),
+            P("than", "[ðən]。母音が [æ] に戻らない", "us_than_u", "弱形 [ðən]"),
+            P("was", "[wəz]", "us_was_u", "弱形 [wəz]"),
+            P("for", "[fə˞]。[fɔːr] にしない", "us_for_u", "弱形 [fə˞]"),
+            P("them", "[ðəm]", "us_them_u", "弱形 [ðəm]"),
+            P("you", "[jə]。[juː] と伸ばさない", "us_you_u", "弱形 [jə]"),
+            P("your", "[jə˞]", "us_your_u", "弱形 [jə˞]"),
+        ]),
+        ("短縮形を一続きに", "アポストロフィ以後を独立した一音節にしません。前の語末から滑らかに。won't・can't は母音も変わります（教科書 2.6・3.8）。", [
+            P("I'll", "/aɪl/。will を一語分の長さで足さない", "us_I_ll", "I will"),
+            P("you'd", "/juːd/。最後の [d] だけ残す", "us_you_d", "you would / had"),
+            P("she's", "/ʃiːz/", "us_she_s", "she is / has"),
+            P("we're", "GA /wɪr/", "us_we_re", "we are"),
+            P("won't", "/woʊnt/。will の母音 [ɪ] と違う", "us_won_t", "will not"),
+            P("can't", "GA /kænt/。can の弱形 [kən] と区別できる", "us_can_t", "cannot"),
+            P("doesn't", "/ˈdʌz.ənt/。2音節", "us_doesn_t", "does not"),
+            P("shouldn't", "/ˈʃʊdnt/", "us_shouldn_t", "should not"),
+        ]),
+        ("口語の縮約", "gonna は be going to ＋ 動詞のときだけ（教科書 2.9）。", [
+            P("gonna", "/ˈɡʌn.ə/", "us_gonna", "going to"),
+            P("wanna", "/ˈwɑː.nə/", "us_wanna", "want to"),
+            P("gotta", "/ˈɡɑː.tə/", "us_gotta", "(have) got to"),
+        ]),
+        ("文の中で", "お手本の録音はありません。*太字*が強く読む語、ほかは弱く短く。内容語の卓立を保ち、機能語を周りへつなぎます（教科書 3.1・3.2）。", [
+            P("I *know* you *like* it.", "you は [jə] で弱く", sec=8),
+            P("*Where's* your *car*?", "your は [jə˞]", sec=8),
+            P("*Call* him *back*!", "him は [ɪm]。[h] を落とす", sec=8),
+            P("*What's* she *say*ing?", "she は [ʃi] で弱く", sec=8),
+            P("There was *no* *an*swer.", "was は [wəz]", sec=8),
+            P("You can *trust* him.", "can は [kən]、him は [ɪm]", sec=8),
+            P("The *play'll* be*gin* *soon*.", "play'll は一続きに。will を足さない", sec=8),
+            P("I *knew* you'd *come*.", "you'd は [juːd]。[d] だけ残す", sec=8),
+            P("You *should've* *told* him.", "should've は [ˈʃʊdəv]。「シュッドヴ」にしない", sec=8),
+            P("I *can't* *stand* it.", "can't の [t] は閉じるだけでよい。否定の手がかり（母音・長さ）は残す", sec=8),
+        ]),
+        ("強形を選ぶ", "お手本の録音はありません。同じ機能語を、弱形と強形（太字）で読み分けます（教科書 3.3・3.7・3.11）。", [
+            P("I *spoke* to him.", "非対比：to は弱形 [tə]", sec=8),
+            P("I said *TO* him, not *ABOUT* him.", "対比：to・about が強形。to は [tuː]", sec=8),
+            P("*Can* you come? — Yes, I *CAN*.", "単独の応答：can は強形 [kæn]", sec=8),
+            P("Is she coming? — Yes, she *IS*.", "× she's。is が強形", sec=8),
+            P("Who did you give it *TO*?", "文末の前置詞は強形 [tuː]", sec=8),
+        ]),
+    ],
+    "test": [
+        T("I know you like it.", "KNOW・LIKE が柱。you・it は弱く短い。全部の語を同じ強さで読まない"),
+        T("What's she saying?", "WHAT's・SAYing が柱。she は弱形 [ʃi]"),
+        T("There was no answer.", "was は弱形 [wəz]。NO・ANswer が強い"),
+        T("You can trust him.", "can は [kən]、him は [ɪm]。TRUST が強い"),
+        T("The play'll begin soon.", "play'll を一続きに。will を一語分足さない"),
+        T("I knew you'd come.", "you'd は [juːd]。[d] が聞こえる"),
+        T("You should've told him.", "should've を一続きに。「シュッドヴ」にならない"),
+        T("She doesn't care, does she?", "doesn't（否定）と does she（肯定）の対応。does she に山"),
+        T("I can't stand it.", "can't は can の弱形 [kən] と区別できる（母音・長さ）"),
+        T("Yes, she is.", "Q に答える。is を強形で（Yes, she's. としない）", ctx="Q: Is she coming?", area="focus"),
+    ],
+}
+L7["task"] = ["the", "than", "for", "them", "I'll", "you'd", "won't", "can't", "gonna", "The play'll begin soon.", "Is she coming? — Yes, she IS."]
+
+LECTURES = {3: L3, 4: L4, 5: L5, 6: L6, 7: L7}
 
 
 # ---------------------------------------------------------------- HTML

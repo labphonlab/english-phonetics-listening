@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2B3A67">
+<title>弱形・短縮形の発音テスト</title>
+<link rel="stylesheet" href="../speak/speak.css?v=8a97faea">
+</head>
+<body class="test">
+<header><p>英語音声学　第7回</p><h1>弱形・短縮形の発音テスト</h1></header>
+<main>
+<div class="banner" id="demo" hidden>送信先が未設定のため、いまはお試し表示です（録音は送られません）。</div>
+<div class="banner" id="inapp" hidden></div>
+
+<section id="s-start">
+ <div class="card">
+  <p>画面に出る英語を、1問ずつ録音します。全 <b>10</b> 問。お手本は流れません。<b>録音を止めると、その場で自動的に先生に送信</b>され、次の問題に進みます（聞き直し・録り直しはしません）。</p>
+  <ul class="tips sub">
+   <li>静かな部屋で、スマホを口から20 cmほど離して録音してください。</li>
+   <li>ふだんの速さで、はっきり1回読みます。話し終わると録音は自動でも止まります。</li>
+   <li>声が録れていないときだけ、その問題をもう一度録音できます。</li>
+   <li>「マイクの使用」をたずねられたら「許可」を押してください。最後の「提出しました」が出るまでページを閉じないでください。</li>
+  </ul>
+ </div>
+ <div class="card">
+  <label for="sid">学籍番号</label>
+  <input id="sid" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：24A0001">
+  <label for="nm">氏名</label>
+  <input id="nm" autocomplete="name" placeholder="例：目白 花子">
+  <p class="err" id="err"></p>
+  <button class="main" id="go" type="button">マイクを使って始める</button>
+ </div>
+</section>
+
+<section id="s-rec" hidden>
+ <div class="progress"><span id="r-count"></span><span id="who"></span></div>
+ <div class="progress"><span class="sub" id="up-state"></span><div class="dots" id="r-dots" aria-hidden="true"></div></div>
+ <div class="card prompt">
+  <p class="sub" style="margin:0 0 6px">次の英語を読んでください</p>
+  <p class="ctx" id="r-ctx" lang="en" hidden></p>
+  <div class="text" id="r-text" lang="en"></div>
+  <p class="note" id="r-note" hidden></p>
+ </div>
+ <div class="recorder">
+  <button class="rec-btn" id="btn-rec" type="button" aria-label="録音を始める"><span></span></button>
+  <div class="rec-label" id="rec-label">タップして録音</div>
+  <div class="timer" id="rec-timer"></div>
+  <div class="meter" id="rec-meter"><i></i></div>
+ </div>
+ <p class="msg" id="r-msg" aria-live="polite"></p>
+</section>
+
+<section id="s-send" hidden>
+ <div class="card">
+  <h2 style="margin-top:0">送信しています</h2>
+  <div class="bar"><i id="send-bar"></i></div>
+  <p class="sub" id="send-label"></p>
+  <button class="main" id="resend" type="button" hidden>もう一度送信する</button>
+ </div>
+</section>
+
+<section id="s-done" hidden>
+ <div class="card receipt">
+  <div class="check-mark" aria-hidden="true">✓</div>
+  <h2 style="margin:0">提出しました</h2>
+  <p class="sub" style="margin:8px 0 0">受付番号</p>
+  <p class="code" id="d-receipt"></p>
+ </div>
+ <div class="card"><dl class="meta">
+  <dt>氏名</dt><dd id="d-name"></dd><dt>受信</dt><dd id="d-count"></dd><dt>日時</dt><dd id="d-time"></dd><dt>回</dt><dd id="d-attempt"></dd>
+ </dl></div>
+ <p class="sub">念のため、この画面をスクリーンショットで保存してください。もう一度受けると、新しい提出として受け付けます（採点は最後の提出）。</p>
+ <div class="banner" id="d-demo" hidden>お試し表示のため、実際には送信していません。</div>
+ <button class="main ghost" id="again" type="button">はじめにもどる</button>
+</section>
+</main>
+<script src="../config.js"></script>
+<script src="../speak/core.js?v=220c540e"></script>
+<script src="../speak/record.js?v=4f6daec9"></script>
+<script>SP.record({"testId": "l07-speak", "title": "第7回 弱形・短縮形の発音テスト", "items": [{"text": "I know you like it.", "note": "", "ctx": "", "check": "KNOW・LIKE が柱。you・it は弱く短い。全部の語を同じ強さで読まない", "area": "機能語を弱く・短縮形を一続きに", "maxSec": 10}, {"text": "What's she saying?", "note": "", "ctx": "", "check": "WHAT's・SAYing が柱。she は弱形 [ʃi]", "area": "機能語を弱く・短縮形を一続きに", "maxSec": 10}, {"text": "There was no answer.", "note": "", "ctx": "", "check": "was は弱形 [wəz]。NO・ANswer が強い", "area": "機能語を弱く・短縮形を一続きに", "maxSec": 10}, {"text": "You can trust him.", "note": "", "ctx": "", "check": "can は [kən]、him は [ɪm]。TRUST が強い", "area": "機能語を弱く・短縮形を一続きに", "maxSec": 10}, {"text": "The play'll begin soon.", "note": "", "ctx": "", "check": "play'll を一続きに。will を一語分足さない", "area": "機能語を弱く・短縮形を一続きに", "maxSec": 10}, {"text": "I knew you'd come.", "note": "", "ctx": "", "check": "you'd は [juːd]。[d] が聞こえる", "area": "機能語を弱く・短縮形を一続きに", "maxSec": 10}, {"text": "You should've told him.", "note": "", "ctx": "", "check": "should've を一続きに。「シュッドヴ」にならない", "area": "機能語を弱く・短縮形を一続きに", "maxSec": 10}, {"text": "She doesn't care, does she?", "note": "", "ctx": "", "check": "doesn't（否定）と does she（肯定）の対応。does she に山", "area": "機能語を弱く・短縮形を一続きに", "maxSec": 10}, {"text": "I can't stand it.", "note": "", "ctx": "", "check": "can't は can の弱形 [kən] と区別できる（母音・長さ）", "area": "機能語を弱く・短縮形を一続きに", "maxSec": 10}, {"text": "Yes, she is.", "note": "", "ctx": "Q: Is she coming?", "check": "Q に答える。is を強形で（Yes, she's. としない）", "area": "文脈に合う核を置く", "maxSec": 10}]});</script>
+</body></html>

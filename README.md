@@ -7,8 +7,9 @@ https://labphonlab.github.io/english-phonetics-listening/
 - 第4回（子音連続と音節）：`lecture04_page.py`
 - 第5回（語強勢）：`lecture05_page.py`。テストは「いちばん強いのはどの音節？」（選択肢問題）と名詞／動詞の対
 - 第6回（文の卓立とリズム）：`lecture06_page.py`。公開ライセンスの文の録音が無いので、Commons の短い句（piece of cake・now and then など）・語・Lingua Libre の and/to（単独）・さくら/とうきょうで組んだ。テスト（l06-rhythm、17問）は選択肢問題のみ：語の強弱型 8（同じ話者 Dvortygirl）、句の中の弱い語 6・強い語 1、日本語の拍の数 2
+- 第7回（弱形・短縮形）：`lecture07_page.py`。同じ話者（Dvortygirl）の強形・弱形の語9対と肯定・否定短縮形8対、短縮形の辞書形、gonna 類。テスト（l07-weak、20問）は対8＋選択12。弱形の録音には短い句の中で読まれたものがある
 - 聞き取りテスト（各回の test.html）：部品は `test_page.py`、送信先は `config.js`、受付は `gas/`
-- 話して練習・発音の課題（各回の speak.html＝図なし、analyze.html＝音声分析つき、第3〜6回）と発音テスト（各回の record.html）：`speak_page.py`（項目は教科書各章の「発音練習」から）、部品は `speak/`。
+- 話して練習・発音の課題（各回の speak.html＝図なし、analyze.html＝音声分析つき、第3〜7回）と発音テスト（各回の record.html）：`speak_page.py`（項目は教科書各章の「発音練習」から）、部品は `speak/`。
   - 練習：「お手本のあとに言う」＝お手本が流れ、終わると自動で録音、言い終わると止まって自分の声が流れる。何回でも録り直せる。「比べる」でお手本→自分。analyze.html は波形・声紋（0〜8 kHz）・F0（話者の中央値を基準にした半音）と強さを、お手本と同じ時間目盛りで並べる。自己評価 0・1・2
   - 課題：「課題」印の各回 10〜12 項目（`L3["task"]` など）は、納得した録音を「この録音に決定」→ 全部決めたら「提出する」（testId lNN-task）。決定した録音は端末（IndexedDB）に残り、2つの版で共有。決定していない録音は送らない
   - テスト：綴りだけを出し（強勢・焦点の印は付けない）、録音を止めるとその場で自動送信して次の問題へ（testId lNN-speak）。採点は「見る点」をスプレッドシートのサイドバーで 0・1・2。設置は `gas/README.md`
