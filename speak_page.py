@@ -20,7 +20,7 @@ LIC_URL = {"CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/deed.
            "CC0": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja", "Public domain": ""}
 
 AREA = {3: "重要な音素対立を保つ", 4: "母音挿入を必要に応じて抑える", 5: "語強勢と弱音節を対照させる",
-        6: "文の卓立とリズム", 7: "機能語を弱く・短縮形を一続きに", "focus": "文脈に合う核を置く"}
+        6: "文の卓立とリズム", 7: "機能語を弱く・短縮形を一続きに", 8: "語の境目で止めずにつなぐ", "focus": "文脈に合う核を置く"}
 
 
 def P(text, check, model=None, note="", ctx="", sec=None):
@@ -339,7 +339,63 @@ L7 = {
 }
 L7["task"] = ["the", "than", "for", "them", "I'll", "you'd", "won't", "can't", "gonna", "The play'll begin soon.", "Is she coming? — Yes, she IS."]
 
-LECTURES = {3: L3, 4: L4, 5: L5, 6: L6, 7: L7}
+# ---------------------------------------------------------------- 第8回 連結：音のつながり
+L8 = {
+    "lecture": "第8回", "topic": "連結", "view": "spec",
+    "sections": [
+        ("子音から母音へ", "お手本は公開ライセンスの句です。語末の子音を次の語の母音へそのまま渡します。語の間で休まず、[ɯ]・[ə] を足しません（教科書 2.2・3.1・3.7・3.8）。", [
+            P("take a look", "take の [k] が a へ。「テイク・ア」と切らない", "us_take_a_look", "見てみる"),
+            P("in a way", "[n] の接触を解きながら a へ", "us_in_a_way", "ある意味で"),
+            P("after all", "米：r から all へ。「アフター・オール」と切らない", "us_after_all", "結局"),
+            P("as well as", "well の [l] から as へ", "us_as_well_as", "〜と同様に"),
+            P("give up", "[v] の摩擦を保ったまま up へ", "ll_give_up", "あきらめる"),
+            P("put on weight", "put の [t] が on へ", "ll_put_on_weight", "太る"),
+            P("top up", "[p] の開放が up の母音の始まり", "ll_top_up", "つぎ足す"),
+            P("come in", "唇を開きながら [ɪ] へ", "ll_come_in", "入る"),
+        ]),
+        ("r と母音", "参照する変種を決めて、一貫して言います。GA なら /r/ をいつも保ち、GB 型なら母音の前でだけ r（教科書 2.3・3.2・3.5）。お手本は r を発音しない話者です。", [
+            P("far away", "GB 型：far の r は away の前でだけ。GA：far の r をそのまま away へ", "ll_far_away", "遠くへ（r あり）"),
+            P("far left", "GB 型：r なし。GA：r あり", "ll_far_left", "極左（GB 型は r なし）"),
+            P("four o'clock", "r から o'clock の母音へ休まず", "ll_four_o_clock", "4時（r あり）"),
+            P("there is", "米（rhotic）：r を保って is へ", "us_there_is", "〜がある"),
+        ]),
+        ("母音から母音へ", "母音の間で休まず、滑らかに移ります。[j]・[w] に似た移行を強い子音として誇張しません（教科書 2.5・3.3・3.9）。", [
+            P("see off", "[iː] から [ɒ] へ。[j] に似た移行", "ll_see_off", "見送る"),
+            P("go in", "[əʊ] から [ɪ] へ。[w] に似た移行", "ll_go_in", "中に入る"),
+            P("go away", "[w] に似た移行。「ゴー・アウェイ」と切らない", "ll_go_away_fnl", "立ち去る"),
+            P("no idea", "no と idea の間で休まない", "ll_no_idea", "わからない"),
+        ]),
+        ("文の中で", "お手本の録音はありません。*太字*が強く読む語。最初は語の境界で短く区切り、次に休止だけを除き、最後に一つの句として読みます（教科書 3.1〜3.3・3.6）。", [
+            P("Will you *top* it *up*?", "top‿it‿up。p・t の開放を次の母音へ", sec=8),
+            P("I've *put* on *weight*.", "put‿on。[t] の後に母音を足さない", sec=8),
+            P("The *boss* is *out*.", "boss‿is‿out。[s]・[z] の後に [ɯ] を足さない", sec=8),
+            P("E*nough* is e*nough*.", "[f] の摩擦から is へ", sec=8),
+            P("*Bring* an *iron*, please.", "an‿iron。iron の前で声門閉鎖を入れない", sec=8),
+            P("Can you *fill* in the *form*, please?", "fill‿in。[l] の接触を解きながら in へ", sec=8),
+            P("He went *far* a*way*.", "参照する変種で一貫：GA は far の r、GB 型は away の前の r", sec=8),
+            P("There were *four* of us.", "four‿of。r（GA）／linking r（GB 型）を次の母音へ", sec=8),
+            P("*May* I *ask* you a *question*?", "may‿I のわたり。休まない", sec=8),
+            P("*Yes*, go a*head*.", "go‿ahead。[w] に似た移行を誇張しない", sec=8),
+            P("Go and *see* it your*self*, *John*.", "go‿and・see‿it のわたり。John の前は句の切れ目で少し区切ってよい", sec=10),
+        ]),
+    ],
+    "test": [
+        T("Will you top it up?", "top‿it‿up を休止なく。「トップ・イット・アップ」と切らない"),
+        T("I've put on weight.", "put‿on。[t] の後に母音を足さない"),
+        T("The boss is out.", "boss‿is‿out。[s]・[z] の後に [ɯ] を足さない"),
+        T("Bring an iron, please.", "an‿iron。iron の前で声門閉鎖を入れない。please の前は区切ってよい"),
+        T("Can you fill in the form, please?", "fill‿in。[l] から in へ休まず"),
+        T("He went far away.", "far away を一続きに。r の扱いが一貫している（GA なら r を保つ）"),
+        T("There were four of us.", "four‿of‿us を一続きに"),
+        T("May I ask you a question?", "may‿I のわたり。語ごとに休まない"),
+        T("Yes, go ahead.", "go‿ahead を一続きに。わたりを誇張しない"),
+        T("Thanks for everything.", "for‿everything。全部の語を同じ強さで読まない"),
+    ],
+}
+L8["task"] = ["take a look", "give up", "put on weight", "far away", "go in", "Will you top it up?", "The boss is out.", "Bring an iron, please.",
+              "He went far away.", "May I ask you a question?", "Yes, go ahead."]
+
+LECTURES = {3: L3, 4: L4, 5: L5, 6: L6, 7: L7, 8: L8}
 
 
 # ---------------------------------------------------------------- HTML

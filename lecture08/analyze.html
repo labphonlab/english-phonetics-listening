@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F6F64">
+<title>連結を話して練習（音声分析つき）</title>
+<link rel="stylesheet" href="../speak/speak.css?v=8a97faea">
+</head>
+<body>
+<header><p>英語音声学　第8回</p><h1>連結を話して練習（音声分析つき）</h1></header>
+<main>
+<div class="banner" id="inapp" hidden></div>
+<div id="list-view">
+ <div class="card">
+  <p>項目をタップすると練習画面が開きます。<b>「お手本のあとに言う」</b>を押すと、お手本が流れ、終わると自動で録音が始まります。言い終わると録音が止まり、自分の声が流れます。<b>何回でも</b>録り直せます。<b>比べる</b>でお手本と自分の声を続けて聞きましょう。波形・声紋・声の高さ（F0）と強さの図で、お手本と自分の声を同じ時間目盛りで見比べられます。</p>
+  <p class="sub">録音はこのスマホの中だけで使います。送信するのは、課題で「決定」して「提出する」を押した録音だけです。静かな場所で、スマホを口から20 cmほど離して録音してください。</p>
+  <p class="summary" id="summary"></p>
+ </div>
+ <div class="card task" id="task" hidden>
+  <h2 style="margin-top:0"><span class="no">課題</span>第8回 連結の発音課題</h2>
+  <p>「課題」の印がある <b>11</b> 項目を、納得いくまで練習してください。各項目で<b>「この録音に決定」</b>を押し、全部決めたらここで<b>提出</b>します。決定した録音はこのスマホに残るので、何日かに分けてもかまいません。</p>
+  <div class="banner" id="t-demo" hidden>送信先が未設定のため、いまはお試し表示です（録音は送られません）。</div>
+  <p class="taskprog" id="t-prog"></p>
+  <div class="bar"><i id="t-bar"></i></div>
+  <button class="btn2 block" id="t-next" type="button">次の未決定の課題へ →</button>
+  <p class="sent" id="t-sent" hidden></p>
+  <label for="sid">学籍番号</label>
+  <input id="sid" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：24A0001">
+  <label for="nm">氏名</label>
+  <input id="nm" autocomplete="name" placeholder="例：目白 花子">
+  <p class="err" id="t-err"></p>
+  <button class="main" id="t-send" type="button">提出する</button>
+  <div id="t-progress" hidden><div class="bar"><i id="t-sbar"></i></div><p class="sub" id="t-label"></p></div>
+ </div>
+ <div id="list"></div>
+ <p class="sub"><a href="speak.html" style="color:inherit;font-weight:700">図を出さない練習ページへ →</a>　｜　<a href="index.html" style="color:inherit">聞いて練習（第8回）へ</a></p>
+</div>
+<div id="item-view" hidden>
+ <div class="topbar"><button class="linkish" id="i-back" type="button">← 一覧</button><span class="count" id="i-count"></span></div>
+ <p class="secname" id="i-sec"></p>
+ <div class="card prompt"><p class="ctx" id="i-ctx" hidden></p><div class="text" id="i-text" lang="en"></div><p class="note" id="i-note" hidden></p></div>
+ <div class="check" id="i-check" hidden></div>
+ <button class="repeat" id="b-repeat" type="button"><i>▶ ●</i><span>お手本のあとに言う（自動で録音）</span></button>
+ <div class="ctrl">
+  <button id="b-model" type="button"><i>▶</i><span>お手本</span></button>
+  <button id="b-rec" class="rec" type="button"><i>●</i><span>録音</span></button>
+  <button id="b-self" type="button" disabled><i>▶</i><span>自分</span></button>
+  <button id="b-both" type="button" disabled><i>⇄</i><span>比べる</span></button>
+ </div>
+ <div class="meter" id="meter"><i></i></div>
+ <p class="msg" id="rec-msg" aria-live="polite"></p>
+ <div class="card decide" id="decide" hidden>
+  <p class="dlab">課題：提出する録音</p>
+  <p id="dec-state"></p>
+  <div class="row2"><button class="btn2 primary" id="b-decide" type="button">この録音に決定</button><button class="btn2" id="b-dplay" type="button" hidden>▶ 決定した録音</button></div>
+  <p class="sub" id="dec-rest"></p>
+  <button class="linkish" id="b-dnext" type="button">次の未決定の課題へ →</button>
+ </div>
+ <div class="tabs" id="tabs"><button type="button" data-view="wave">波形</button><button type="button" data-view="spec">声紋</button><button type="button" data-view="pitch">高さ（F0）・強さ</button></div>
+ <div class="plot" id="row-model"><div class="lab"><span>お手本</span><span id="d-model"></span></div><div class="cv"><canvas id="c-model"></canvas><div class="ph" id="ph-model" hidden></div></div></div>
+ <div class="plot"><div class="lab"><span>あなた</span><span id="d-self"></span></div><div class="cv"><canvas id="c-self"></canvas><div class="ph" id="ph-self" hidden></div></div></div>
+ <p class="legend" id="legend"></p>
+ <div class="card rate"><p>自己評価</p><div id="rate">
+  <button type="button" data-v="0"><b>0</b><span>まだ難しい</span></button>
+  <button type="button" data-v="1"><b>1</b><span>意識すればできる</span></button>
+  <button type="button" data-v="2"><b>2</b><span>安定してできる</span></button></div></div>
+ <div class="navrow"><button id="i-prev" type="button">← 前へ</button><button id="i-next" type="button">次へ →</button></div>
+</div>
+</main>
+<footer id="credits">
+<h2>お手本の音声の出典</h2>
+<p>お手本は Wikimedia Commons（Lingua Libre を含む）で公開されている録音です。授業用に前後の無音を切り、音量をそろえて MP3 にしました。CC BY-SA の録音を加工した音声は、同じライセンスで利用できます。話者名から Commons の元ファイルに移れます。</p>
+<details><summary>一覧を開く（16 件）</summary>
+<table><tbody>
+<tr><td>take a look</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-take_a_look.ogg">Steve Shives</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>in a way</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-in_a_way.ogg">Steve Shives</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>after all</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-after_all.ogg">Steve Shives</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>as well as</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-as_well_as.ogg">Steve Shives</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>give up</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-give_up.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>put on weight</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-put_on_weight.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>top up</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-top_up.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>come in</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-come_in.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>far away</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-far_away.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>far left</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-far_left.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>four o clock</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-four_o&#x27;clock.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>there is</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-there_is.ogg">Steve Shives</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>see off</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-see_off.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>go in</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-go_in.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>go away fnl</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-go_away.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>no idea</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-no_idea.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+</tbody></table></details>
+<p>ページ：英語音声学（目白大学）授業資料</p>
+</footer>
+<script src="../config.js"></script>
+<script src="../speak/core.js?v=220c540e"></script>
+<script src="../speak/practice.js?v=409b336c"></script>
+<script>SP.practice({"page": "l08", "view": "spec", "sections": [{"title": "子音から母音へ", "lead": "お手本は公開ライセンスの句です。語末の子音を次の語の母音へそのまま渡します。語の間で休まず、[ɯ]・[ə] を足しません（教科書 2.2・3.1・3.7・3.8）。", "items": [{"id": "take-a-look", "html": "take a look", "text": "take a look", "note": "見てみる", "ctx": "", "check": "take の [k] が a へ。「テイク・ア」と切らない", "model": "audio/us_take_a_look.mp3", "task": true, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "in-a-way", "html": "in a way", "text": "in a way", "note": "ある意味で", "ctx": "", "check": "[n] の接触を解きながら a へ", "model": "audio/us_in_a_way.mp3", "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "after-all", "html": "after all", "text": "after all", "note": "結局", "ctx": "", "check": "米：r から all へ。「アフター・オール」と切らない", "model": "audio/us_after_all.mp3", "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "as-well-as", "html": "as well as", "text": "as well as", "note": "〜と同様に", "ctx": "", "check": "well の [l] から as へ", "model": "audio/us_as_well_as.mp3", "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "give-up", "html": "give up", "text": "give up", "note": "あきらめる", "ctx": "", "check": "[v] の摩擦を保ったまま up へ", "model": "audio/ll_give_up.mp3", "task": true, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "put-on-weight", "html": "put on weight", "text": "put on weight", "note": "太る", "ctx": "", "check": "put の [t] が on へ", "model": "audio/ll_put_on_weight.mp3", "task": true, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "top-up", "html": "top up", "text": "top up", "note": "つぎ足す", "ctx": "", "check": "[p] の開放が up の母音の始まり", "model": "audio/ll_top_up.mp3", "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "come-in", "html": "come in", "text": "come in", "note": "入る", "ctx": "", "check": "唇を開きながら [ɪ] へ", "model": "audio/ll_come_in.mp3", "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}]}, {"title": "r と母音", "lead": "参照する変種を決めて、一貫して言います。GA なら /r/ をいつも保ち、GB 型なら母音の前でだけ r（教科書 2.3・3.2・3.5）。お手本は r を発音しない話者です。", "items": [{"id": "far-away", "html": "far away", "text": "far away", "note": "遠くへ（r あり）", "ctx": "", "check": "GB 型：far の r は away の前でだけ。GA：far の r をそのまま away へ", "model": "audio/ll_far_away.mp3", "task": true, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "far-left", "html": "far left", "text": "far left", "note": "極左（GB 型は r なし）", "ctx": "", "check": "GB 型：r なし。GA：r あり", "model": "audio/ll_far_left.mp3", "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "four-o-clock", "html": "four o&#x27;clock", "text": "four o'clock", "note": "4時（r あり）", "ctx": "", "check": "r から o'clock の母音へ休まず", "model": "audio/ll_four_o_clock.mp3", "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "there-is", "html": "there is", "text": "there is", "note": "〜がある", "ctx": "", "check": "米（rhotic）：r を保って is へ", "model": "audio/us_there_is.mp3", "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}]}, {"title": "母音から母音へ", "lead": "母音の間で休まず、滑らかに移ります。[j]・[w] に似た移行を強い子音として誇張しません（教科書 2.5・3.3・3.9）。", "items": [{"id": "see-off", "html": "see off", "text": "see off", "note": "見送る", "ctx": "", "check": "[iː] から [ɒ] へ。[j] に似た移行", "model": "audio/ll_see_off.mp3", "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "go-in", "html": "go in", "text": "go in", "note": "中に入る", "ctx": "", "check": "[əʊ] から [ɪ] へ。[w] に似た移行", "model": "audio/ll_go_in.mp3", "task": true, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "go-away", "html": "go away", "text": "go away", "note": "立ち去る", "ctx": "", "check": "[w] に似た移行。「ゴー・アウェイ」と切らない", "model": "audio/ll_go_away_fnl.mp3", "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "no-idea", "html": "no idea", "text": "no idea", "note": "わからない", "ctx": "", "check": "no と idea の間で休まない", "model": "audio/ll_no_idea.mp3", "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}]}, {"title": "文の中で", "lead": "お手本の録音はありません。*太字*が強く読む語。最初は語の境界で短く区切り、次に休止だけを除き、最後に一つの句として読みます（教科書 3.1〜3.3・3.6）。", "items": [{"id": "will-you-top-it-up", "html": "Will you <b class=\"st\">top</b> it <b class=\"st\">up</b>?", "text": "Will you top it up?", "note": "", "ctx": "", "check": "top‿it‿up。p・t の開放を次の母音へ", "model": null, "task": true, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "i-ve-put-on-weight", "html": "I&#x27;ve <b class=\"st\">put</b> on <b class=\"st\">weight</b>.", "text": "I've put on weight.", "note": "", "ctx": "", "check": "put‿on。[t] の後に母音を足さない", "model": null, "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "the-boss-is-out", "html": "The <b class=\"st\">boss</b> is <b class=\"st\">out</b>.", "text": "The boss is out.", "note": "", "ctx": "", "check": "boss‿is‿out。[s]・[z] の後に [ɯ] を足さない", "model": null, "task": true, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "enough-is-enough", "html": "E<b class=\"st\">nough</b> is e<b class=\"st\">nough</b>.", "text": "Enough is enough.", "note": "", "ctx": "", "check": "[f] の摩擦から is へ", "model": null, "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "bring-an-iron-please", "html": "<b class=\"st\">Bring</b> an <b class=\"st\">iron</b>, please.", "text": "Bring an iron, please.", "note": "", "ctx": "", "check": "an‿iron。iron の前で声門閉鎖を入れない", "model": null, "task": true, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "can-you-fill-in-the-form-please", "html": "Can you <b class=\"st\">fill</b> in the <b class=\"st\">form</b>, please?", "text": "Can you fill in the form, please?", "note": "", "ctx": "", "check": "fill‿in。[l] の接触を解きながら in へ", "model": null, "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "he-went-far-away", "html": "He went <b class=\"st\">far</b> a<b class=\"st\">way</b>.", "text": "He went far away.", "note": "", "ctx": "", "check": "参照する変種で一貫：GA は far の r、GB 型は away の前の r", "model": null, "task": true, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "there-were-four-of-us", "html": "There were <b class=\"st\">four</b> of us.", "text": "There were four of us.", "note": "", "ctx": "", "check": "four‿of。r（GA）／linking r（GB 型）を次の母音へ", "model": null, "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "may-i-ask-you-a-question", "html": "<b class=\"st\">May</b> I <b class=\"st\">ask</b> you a <b class=\"st\">question</b>?", "text": "May I ask you a question?", "note": "", "ctx": "", "check": "may‿I のわたり。休まない", "model": null, "task": true, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "yes-go-ahead", "html": "<b class=\"st\">Yes</b>, go a<b class=\"st\">head</b>.", "text": "Yes, go ahead.", "note": "", "ctx": "", "check": "go‿ahead。[w] に似た移行を誇張しない", "model": null, "task": true, "area": "語の境目で止めずにつなぐ", "maxSec": 8}, {"id": "go-and-see-it-yourself-john", "html": "Go and <b class=\"st\">see</b> it your<b class=\"st\">self</b>, <b class=\"st\">John</b>.", "text": "Go and see it yourself, John.", "note": "", "ctx": "", "check": "go‿and・see‿it のわたり。John の前は句の切れ目で少し区切ってよい", "model": null, "task": false, "area": "語の境目で止めずにつなぐ", "maxSec": 10}]}], "task": {"testId": "l08-task", "title": "第8回 連結の発音課題"}, "analysis": true});</script>
+</body></html>
