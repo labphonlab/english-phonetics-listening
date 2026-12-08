@@ -285,6 +285,7 @@ main{max-width:640px;margin:0 auto}h2{font-size:19px;margin:28px 0 4px}.sub{font
 <a href="lecture06/">第6回　文の卓立とリズム</a>
 <a href="lecture07/">第7回　弱形・短縮形</a>
 <a href="lecture08/">第8回　連結（音のつながり）</a>
+<a href="lecture09/">第9回　協調調音と同化</a>
 <h2>話して練習・発音の課題</h2>
 <p class="sub">お手本のあとに言って録音し、自分の声を聞き比べます。何回でも録り直せます。課題の項目は、納得した録音を決定して提出します。</p>
 <a href="lecture03/speak.html">第3回　子音</a>
@@ -292,6 +293,7 @@ main{max-width:640px;margin:0 auto}h2{font-size:19px;margin:28px 0 4px}.sub{font
 <a href="lecture05/speak.html">第5回　語強勢</a>
 <a href="lecture06/speak.html">第6回　文の卓立とリズム</a>
 <a href="lecture08/speak.html">第8回　連結（音のつながり）</a>
+<a href="lecture09/speak.html">第9回　協調調音と同化</a>
 <h2>話して練習（音声分析つき）</h2>
 <p class="sub">同じ練習に、波形・声紋（スペクトログラム）・声の高さ（F0）と強さの図が付きます。お手本と自分の声を同じ時間目盛りで比べられます。</p>
 <a href="lecture03/analyze.html">第3回　子音</a>
@@ -299,6 +301,7 @@ main{max-width:640px;margin:0 auto}h2{font-size:19px;margin:28px 0 4px}.sub{font
 <a href="lecture05/analyze.html">第5回　語強勢</a>
 <a href="lecture06/analyze.html">第6回　文の卓立とリズム</a>
 <a href="lecture08/analyze.html">第8回　連結（音のつながり）</a>
+<a href="lecture09/analyze.html">第9回　協調調音と同化</a>
 </main></body></html>
 """
 
@@ -331,8 +334,10 @@ def main():
     lecture07_page.build(PAGE, CSS, JS)
     import lecture08_page   # 第8回（連結：音のつながり）
     lecture08_page.build(PAGE, CSS, JS)
+    import lecture09_page   # 第9回（協調調音と同化）
+    lecture09_page.build(PAGE, CSS, JS)
     import speak_page   # 話して練習（lectureNN/speak.html）と発音テスト（lectureNN/record.html）
-    for no, src in ((3, source), (4, lecture04_page.source), (5, lecture05_page.source), (6, lecture06_page.source), (7, lecture07_page.source), (8, lecture08_page.source)):
+    for no, src in ((3, source), (4, lecture04_page.source), (5, lecture05_page.source), (6, lecture06_page.source), (7, lecture07_page.source), (8, lecture08_page.source), (9, lecture09_page.source)):
         speak_page.build(no, src)
     open(os.path.join(WEB, "index.html"), "w").write(INDEX)
     open(os.path.join(WEB, ".nojekyll"), "w").write("")

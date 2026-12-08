@@ -20,7 +20,7 @@ LIC_URL = {"CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/deed.
            "CC0": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja", "Public domain": ""}
 
 AREA = {3: "重要な音素対立を保つ", 4: "母音挿入を必要に応じて抑える", 5: "語強勢と弱音節を対照させる",
-        6: "文の卓立とリズム", 7: "機能語を弱く・短縮形を一続きに", 8: "語の境目で止めずにつなぐ", "focus": "文脈に合う核を置く"}
+        6: "文の卓立とリズム", 7: "機能語を弱く・短縮形を一続きに", 8: "語の境目で止めずにつなぐ", 9: "閉鎖を保って次の音へ移る", "focus": "文脈に合う核を置く"}
 
 
 def P(text, check, model=None, note="", ctx="", sec=None):
@@ -395,7 +395,74 @@ L8 = {
 L8["task"] = ["take a look", "give up", "put on weight", "far away", "go in", "Will you top it up?", "The boss is out.", "Bring an iron, please.",
               "He went far away.", "May I ask you a question?", "Yes, go ahead."]
 
-LECTURES = {3: L3, 4: L4, 5: L5, 6: L6, 7: L7, 8: L8}
+# ---------------------------------------------------------------- 第9回 協調調音と同化
+L9 = {
+    "lecture": "第9回", "topic": "協調調音と同化", "view": "spec",
+    "sections": [
+        ("位置の同化", "お手本は公開ライセンスの句です。/n/・/d/・/t/ の閉鎖を、後ろの子音の位置へ先回りさせます。無理に [m]・[b] に置き換えず、自然な重なりで（教科書 2.2・2.3・3.8）。", [
+            P("in principle", "in の n が、後ろの p の唇の閉鎖へ近づく。「イン・プリンシプル」と切らない", "us_in_principle", "原則として"),
+            P("in person", "n から p へ休まず", "us_in_person", "本人が直接"),
+            P("in case", "n が後ろの k の軟口蓋の閉鎖へ近づく", "ll_in_case", "念のため"),
+            P("had better", "d が後ろの b の唇へ近づく。d の後に母音を入れない", "ll_had_better", "〜したほうがよい"),
+            P("good morning", "d から m へ。「グッド・モーニング」と切らない", "us_good_morning", "おはよう"),
+            P("at most", "t の後に母音を入れずに m へ", "us_at_most", "せいぜい"),
+        ]),
+        ("/j/ との融合", "/t, d, s, z/ ＋ /j/ を、丁寧な読みと、[tʃ]・[dʒ]・[ʃ]・[ʒ] にまとまる読みの両方で言えるようにします。融合形だけが正解ではありません（教科書 2.4・3.2・3.5）。", [
+            P("not yet", "t と y が [tʃ] にまとまってよい。yet の母音ははっきり", "ll_not_yet", "まだ"),
+            P("last year", "st と y が [stʃ] に近づいてよい", "ll_last_year_nn", "去年"),
+            P("gotcha", "got you が一つにまとまった形", "us_gotcha", "わかった"),
+            P("God bless you", "bless の s と you が [ʃ] に近づいてよい", "ll_God_bless_you", "お大事に"),
+            P("pleased to meet you", "meet の t と you が [tʃ] に近づいてよい", "ll_pleased_to_meet_you_sp", "はじめまして"),
+        ]),
+        ("鼻音開放・側面開放", "閉鎖を保ったまま、軟口蓋を下げて鼻へ、または舌の両側を下げて横へ息を抜きます。「ドゥン」「トゥル」と母音を入れません（教科書 2.8・2.9・3.3・3.9）。", [
+            P("sudden", "d の舌先を歯茎につけたまま、鼻へ抜いて [n]", "us_sudden", "突然の"),
+            P("hidden", "d から [n] へ。母音を入れない", "us_hidden", "隠れた"),
+            P("midnight", "d から n へ、舌先は動かさない", "us_midnight", "真夜中"),
+            P("submit", "b の唇を閉じたまま、鼻へ抜いて [m]", "us_submit", "提出する"),
+            P("candle", "d の舌先をつけたまま、舌の横から [l]", "us_candle", "ろうそく"),
+            P("deadly", "d から l へ、舌先は歯茎のまま", "us_deadly", "致命的な"),
+            P("at length", "t から l へ、舌の横から息", "ll_at_length", "詳しく・ついに"),
+            P("bad luck", "d から l へ、中央で「ド」と破裂させない", "ll_bad_luck", "不運"),
+        ]),
+        ("閉鎖から次の子音へ", "前の閉鎖から、次の閉鎖・摩擦・接近へ直接移ります。子音の間に「ト」「ク」「ド」の母音を入れません（教科書 2.7・3.4・3.10）。", [
+            P("hot dog", "hot の t は閉じるだけ。聞こえる破裂なしで d へ", "ll_hot_dog_wc", "ホットドッグ"),
+            P("big time", "g の閉鎖から t へ。「ビッグ・タイム」と切らない", "us_big_time", "大いに"),
+            P("picture", "k の閉鎖から [tʃ] へ。「ピク・チャー」と母音を入れない", "us_picture", "絵・写真"),
+            P("capture", "p の唇の閉鎖から [tʃ] へ", "us_capture", "捕らえる"),
+            P("deck chair", "k の後に母音を入れずに [tʃ] へ", "ll_deck_chair", "デッキチェア"),
+            P("traffic jam", "c の閉鎖から [dʒ] へ", "ll_traffic_jam", "交通渋滞"),
+            P("actress", "k から [tr] へ。「アク・トレス」としない", "ll_actress", "女優"),
+        ]),
+        ("文の中で", "お手本の録音はありません。*太字*が強く読む語。まず語を分けて、次に休止だけを除いて、最後に会話的なまとまりで、の三段階で録音します。どの段階でも語が聞き取れること（教科書 3.1・3.2・3.5・3.7・3.11）。", [
+            P("We'll *miss* you.", "miss you の [s] が [ʃ] に近づいてよい。you を落とさない", sec=8),
+            P("*Does* she *know* that?", "does she の [z] が [ʒ] に近づいてよい", sec=8),
+            P("*Where's* your *book*?", "where's your の [z]＋[j]。your を落とさない", sec=8),
+            P("Have you *fin*ished *yet*?", "finished yet：-ed の [t] と yet が [tʃ] にまとまってよい。過去の手がかりは残す", sec=8),
+            P("*Do* it your*self*!", "it your の [t]＋[j] が [tʃ] に近づいてよい", sec=8),
+            P("They *mar*ried *last* *year*.", "last year の [t]＋[j]。last を「ラスト」と切らない", sec=8),
+            P("*Did* you *real*ly?", "did you を三段階で：/d/＋/j/ → 軽い重なり → [dʒ]", sec=8),
+            P("I'll *send* you *some*.", "send you の [d]＋[j] が [dʒ] に近づいてよい", sec=8),
+            P("Can you *bend* your *knee*?", "bend your の [d]＋[j]。your を落とさない", sec=8),
+            P("She *has*n't *tel*ephoned *yet*.", "telephoned yet：-ed の [d] と yet。過去の手がかりは残す", sec=8),
+        ]),
+    ],
+    "test": [
+        T("We'll miss you.", "miss you を一続きに。[s] が [ʃ] に近づいてよいが、you が聞き取れる"),
+        T("Did you really?", "did you を一続きに。[dʒ] にまとまってもよいが、did と you が回復できる"),
+        T("Have you finished yet?", "finished yet：過去の [t] の手がかりを残す。yet が聞き取れる"),
+        T("Where's your book?", "where's your：[z] と your を落とさない"),
+        T("Can you bend your knee?", "bend your：[d]＋[j]。your を落とさない"),
+        T("in principle", "in の n から p へ休まず。「イン・プリンシプル」と切らない"),
+        T("sudden", "d の後に母音を入れない。舌先をつけたまま鼻へ抜く"),
+        T("at length", "t の後に母音を入れない。舌の横から /l/ へ"),
+        T("hot dog", "hot の t を「ト」と破裂させない。閉じたまま d へ"),
+        T("picture", "k から [tʃ] へ。「ピク・チャー」と母音を入れない"),
+    ],
+}
+L9["task"] = ["in principle", "not yet", "sudden", "candle", "hot dog", "picture", "We'll miss you.", "Did you really?", "Have you finished yet?",
+              "Can you bend your knee?", "They married last year."]
+
+LECTURES = {3: L3, 4: L4, 5: L5, 6: L6, 7: L7, 8: L8, 9: L9}
 
 
 # ---------------------------------------------------------------- HTML

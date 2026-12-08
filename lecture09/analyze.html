@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F6F64">
+<title>協調調音と同化を話して練習（音声分析つき）</title>
+<link rel="stylesheet" href="../speak/speak.css?v=8a97faea">
+</head>
+<body>
+<header><p>英語音声学　第9回</p><h1>協調調音と同化を話して練習（音声分析つき）</h1></header>
+<main>
+<div class="banner" id="inapp" hidden></div>
+<div id="list-view">
+ <div class="card">
+  <p>項目をタップすると練習画面が開きます。<b>「お手本のあとに言う」</b>を押すと、お手本が流れ、終わると自動で録音が始まります。言い終わると録音が止まり、自分の声が流れます。<b>何回でも</b>録り直せます。<b>比べる</b>でお手本と自分の声を続けて聞きましょう。波形・声紋・声の高さ（F0）と強さの図で、お手本と自分の声を同じ時間目盛りで見比べられます。</p>
+  <p class="sub">録音はこのスマホの中だけで使います。送信するのは、課題で「決定」して「提出する」を押した録音だけです。静かな場所で、スマホを口から20 cmほど離して録音してください。</p>
+  <p class="summary" id="summary"></p>
+ </div>
+ <div class="card task" id="task" hidden>
+  <h2 style="margin-top:0"><span class="no">課題</span>第9回 協調調音と同化の発音課題</h2>
+  <p>「課題」の印がある <b>11</b> 項目を、納得いくまで練習してください。各項目で<b>「この録音に決定」</b>を押し、全部決めたらここで<b>提出</b>します。決定した録音はこのスマホに残るので、何日かに分けてもかまいません。</p>
+  <div class="banner" id="t-demo" hidden>送信先が未設定のため、いまはお試し表示です（録音は送られません）。</div>
+  <p class="taskprog" id="t-prog"></p>
+  <div class="bar"><i id="t-bar"></i></div>
+  <button class="btn2 block" id="t-next" type="button">次の未決定の課題へ →</button>
+  <p class="sent" id="t-sent" hidden></p>
+  <label for="sid">学籍番号</label>
+  <input id="sid" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：24A0001">
+  <label for="nm">氏名</label>
+  <input id="nm" autocomplete="name" placeholder="例：目白 花子">
+  <p class="err" id="t-err"></p>
+  <button class="main" id="t-send" type="button">提出する</button>
+  <div id="t-progress" hidden><div class="bar"><i id="t-sbar"></i></div><p class="sub" id="t-label"></p></div>
+ </div>
+ <div id="list"></div>
+ <p class="sub"><a href="speak.html" style="color:inherit;font-weight:700">図を出さない練習ページへ →</a>　｜　<a href="index.html" style="color:inherit">聞いて練習（第9回）へ</a></p>
+</div>
+<div id="item-view" hidden>
+ <div class="topbar"><button class="linkish" id="i-back" type="button">← 一覧</button><span class="count" id="i-count"></span></div>
+ <p class="secname" id="i-sec"></p>
+ <div class="card prompt"><p class="ctx" id="i-ctx" hidden></p><div class="text" id="i-text" lang="en"></div><p class="note" id="i-note" hidden></p></div>
+ <div class="check" id="i-check" hidden></div>
+ <button class="repeat" id="b-repeat" type="button"><i>▶ ●</i><span>お手本のあとに言う（自動で録音）</span></button>
+ <div class="ctrl">
+  <button id="b-model" type="button"><i>▶</i><span>お手本</span></button>
+  <button id="b-rec" class="rec" type="button"><i>●</i><span>録音</span></button>
+  <button id="b-self" type="button" disabled><i>▶</i><span>自分</span></button>
+  <button id="b-both" type="button" disabled><i>⇄</i><span>比べる</span></button>
+ </div>
+ <div class="meter" id="meter"><i></i></div>
+ <p class="msg" id="rec-msg" aria-live="polite"></p>
+ <div class="card decide" id="decide" hidden>
+  <p class="dlab">課題：提出する録音</p>
+  <p id="dec-state"></p>
+  <div class="row2"><button class="btn2 primary" id="b-decide" type="button">この録音に決定</button><button class="btn2" id="b-dplay" type="button" hidden>▶ 決定した録音</button></div>
+  <p class="sub" id="dec-rest"></p>
+  <button class="linkish" id="b-dnext" type="button">次の未決定の課題へ →</button>
+ </div>
+ <div class="tabs" id="tabs"><button type="button" data-view="wave">波形</button><button type="button" data-view="spec">声紋</button><button type="button" data-view="pitch">高さ（F0）・強さ</button></div>
+ <div class="plot" id="row-model"><div class="lab"><span>お手本</span><span id="d-model"></span></div><div class="cv"><canvas id="c-model"></canvas><div class="ph" id="ph-model" hidden></div></div></div>
+ <div class="plot"><div class="lab"><span>あなた</span><span id="d-self"></span></div><div class="cv"><canvas id="c-self"></canvas><div class="ph" id="ph-self" hidden></div></div></div>
+ <p class="legend" id="legend"></p>
+ <div class="card rate"><p>自己評価</p><div id="rate">
+  <button type="button" data-v="0"><b>0</b><span>まだ難しい</span></button>
+  <button type="button" data-v="1"><b>1</b><span>意識すればできる</span></button>
+  <button type="button" data-v="2"><b>2</b><span>安定してできる</span></button></div></div>
+ <div class="navrow"><button id="i-prev" type="button">← 前へ</button><button id="i-next" type="button">次へ →</button></div>
+</div>
+</main>
+<footer id="credits">
+<h2>お手本の音声の出典</h2>
+<p>お手本は Wikimedia Commons（Lingua Libre を含む）で公開されている録音です。授業用に前後の無音を切り、音量をそろえて MP3 にしました。CC BY-SA の録音を加工した音声は、同じライセンスで利用できます。話者名から Commons の元ファイルに移れます。</p>
+<details><summary>一覧を開く（26 件）</summary>
+<table><tbody>
+<tr><td>in principle</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-in_principle.ogg">Steve Shives</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>in person</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-in_person.oga">Paul2520</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>in case</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-in_case.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>had better</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-had_better.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>good morning</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-good_morning.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>at most</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-at_most.ogg">Steve Shives</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>not yet</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-not_yet.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>last year nn</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Neøn-last_year.wav">Neøn</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>gotcha</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-gotcha.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>God bless you</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-God_bless_you.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>pleased to meet you sp</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Sapaa-pleased_to_meet_you.wav">Sapaa</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>sudden</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-sudden.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>hidden</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-hidden.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>midnight</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-midnight.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>submit</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-submit.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>candle</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-candle.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>deadly</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-deadly.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>at length</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-at_length.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>bad luck</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-bad_luck.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>hot dog wc</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-hot_dog.wav">Wodencafe</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>big time</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-big_time.ogg">Steve Shives</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>picture</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-picture.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>capture</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-capture.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>deck chair</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-deck_chair.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>traffic jam</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-traffic_jam.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>actress</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-actress.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+</tbody></table></details>
+<p>ページ：英語音声学（目白大学）授業資料</p>
+</footer>
+<script src="../config.js"></script>
+<script src="../speak/core.js?v=220c540e"></script>
+<script src="../speak/practice.js?v=409b336c"></script>
+<script>SP.practice({"page": "l09", "view": "spec", "sections": [{"title": "位置の同化", "lead": "お手本は公開ライセンスの句です。/n/・/d/・/t/ の閉鎖を、後ろの子音の位置へ先回りさせます。無理に [m]・[b] に置き換えず、自然な重なりで（教科書 2.2・2.3・3.8）。", "items": [{"id": "in-principle", "html": "in principle", "text": "in principle", "note": "原則として", "ctx": "", "check": "in の n が、後ろの p の唇の閉鎖へ近づく。「イン・プリンシプル」と切らない", "model": "audio/us_in_principle.mp3", "task": true, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "in-person", "html": "in person", "text": "in person", "note": "本人が直接", "ctx": "", "check": "n から p へ休まず", "model": "audio/us_in_person.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "in-case", "html": "in case", "text": "in case", "note": "念のため", "ctx": "", "check": "n が後ろの k の軟口蓋の閉鎖へ近づく", "model": "audio/ll_in_case.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "had-better", "html": "had better", "text": "had better", "note": "〜したほうがよい", "ctx": "", "check": "d が後ろの b の唇へ近づく。d の後に母音を入れない", "model": "audio/ll_had_better.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "good-morning", "html": "good morning", "text": "good morning", "note": "おはよう", "ctx": "", "check": "d から m へ。「グッド・モーニング」と切らない", "model": "audio/us_good_morning.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "at-most", "html": "at most", "text": "at most", "note": "せいぜい", "ctx": "", "check": "t の後に母音を入れずに m へ", "model": "audio/us_at_most.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}]}, {"title": "/j/ との融合", "lead": "/t, d, s, z/ ＋ /j/ を、丁寧な読みと、[tʃ]・[dʒ]・[ʃ]・[ʒ] にまとまる読みの両方で言えるようにします。融合形だけが正解ではありません（教科書 2.4・3.2・3.5）。", "items": [{"id": "not-yet", "html": "not yet", "text": "not yet", "note": "まだ", "ctx": "", "check": "t と y が [tʃ] にまとまってよい。yet の母音ははっきり", "model": "audio/ll_not_yet.mp3", "task": true, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "last-year", "html": "last year", "text": "last year", "note": "去年", "ctx": "", "check": "st と y が [stʃ] に近づいてよい", "model": "audio/ll_last_year_nn.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "gotcha", "html": "gotcha", "text": "gotcha", "note": "わかった", "ctx": "", "check": "got you が一つにまとまった形", "model": "audio/us_gotcha.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 6}, {"id": "god-bless-you", "html": "God bless you", "text": "God bless you", "note": "お大事に", "ctx": "", "check": "bless の s と you が [ʃ] に近づいてよい", "model": "audio/ll_God_bless_you.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "pleased-to-meet-you", "html": "pleased to meet you", "text": "pleased to meet you", "note": "はじめまして", "ctx": "", "check": "meet の t と you が [tʃ] に近づいてよい", "model": "audio/ll_pleased_to_meet_you_sp.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}]}, {"title": "鼻音開放・側面開放", "lead": "閉鎖を保ったまま、軟口蓋を下げて鼻へ、または舌の両側を下げて横へ息を抜きます。「ドゥン」「トゥル」と母音を入れません（教科書 2.8・2.9・3.3・3.9）。", "items": [{"id": "sudden", "html": "sudden", "text": "sudden", "note": "突然の", "ctx": "", "check": "d の舌先を歯茎につけたまま、鼻へ抜いて [n]", "model": "audio/us_sudden.mp3", "task": true, "area": "閉鎖を保って次の音へ移る", "maxSec": 6}, {"id": "hidden", "html": "hidden", "text": "hidden", "note": "隠れた", "ctx": "", "check": "d から [n] へ。母音を入れない", "model": "audio/us_hidden.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 6}, {"id": "midnight", "html": "midnight", "text": "midnight", "note": "真夜中", "ctx": "", "check": "d から n へ、舌先は動かさない", "model": "audio/us_midnight.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 6}, {"id": "submit", "html": "submit", "text": "submit", "note": "提出する", "ctx": "", "check": "b の唇を閉じたまま、鼻へ抜いて [m]", "model": "audio/us_submit.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 6}, {"id": "candle", "html": "candle", "text": "candle", "note": "ろうそく", "ctx": "", "check": "d の舌先をつけたまま、舌の横から [l]", "model": "audio/us_candle.mp3", "task": true, "area": "閉鎖を保って次の音へ移る", "maxSec": 6}, {"id": "deadly", "html": "deadly", "text": "deadly", "note": "致命的な", "ctx": "", "check": "d から l へ、舌先は歯茎のまま", "model": "audio/us_deadly.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 6}, {"id": "at-length", "html": "at length", "text": "at length", "note": "詳しく・ついに", "ctx": "", "check": "t から l へ、舌の横から息", "model": "audio/ll_at_length.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "bad-luck", "html": "bad luck", "text": "bad luck", "note": "不運", "ctx": "", "check": "d から l へ、中央で「ド」と破裂させない", "model": "audio/ll_bad_luck.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}]}, {"title": "閉鎖から次の子音へ", "lead": "前の閉鎖から、次の閉鎖・摩擦・接近へ直接移ります。子音の間に「ト」「ク」「ド」の母音を入れません（教科書 2.7・3.4・3.10）。", "items": [{"id": "hot-dog", "html": "hot dog", "text": "hot dog", "note": "ホットドッグ", "ctx": "", "check": "hot の t は閉じるだけ。聞こえる破裂なしで d へ", "model": "audio/ll_hot_dog_wc.mp3", "task": true, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "big-time", "html": "big time", "text": "big time", "note": "大いに", "ctx": "", "check": "g の閉鎖から t へ。「ビッグ・タイム」と切らない", "model": "audio/us_big_time.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "picture", "html": "picture", "text": "picture", "note": "絵・写真", "ctx": "", "check": "k の閉鎖から [tʃ] へ。「ピク・チャー」と母音を入れない", "model": "audio/us_picture.mp3", "task": true, "area": "閉鎖を保って次の音へ移る", "maxSec": 6}, {"id": "capture", "html": "capture", "text": "capture", "note": "捕らえる", "ctx": "", "check": "p の唇の閉鎖から [tʃ] へ", "model": "audio/us_capture.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 6}, {"id": "deck-chair", "html": "deck chair", "text": "deck chair", "note": "デッキチェア", "ctx": "", "check": "k の後に母音を入れずに [tʃ] へ", "model": "audio/ll_deck_chair.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "traffic-jam", "html": "traffic jam", "text": "traffic jam", "note": "交通渋滞", "ctx": "", "check": "c の閉鎖から [dʒ] へ", "model": "audio/ll_traffic_jam.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "actress", "html": "actress", "text": "actress", "note": "女優", "ctx": "", "check": "k から [tr] へ。「アク・トレス」としない", "model": "audio/ll_actress.mp3", "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 6}]}, {"title": "文の中で", "lead": "お手本の録音はありません。*太字*が強く読む語。まず語を分けて、次に休止だけを除いて、最後に会話的なまとまりで、の三段階で録音します。どの段階でも語が聞き取れること（教科書 3.1・3.2・3.5・3.7・3.11）。", "items": [{"id": "we-ll-miss-you", "html": "We&#x27;ll <b class=\"st\">miss</b> you.", "text": "We'll miss you.", "note": "", "ctx": "", "check": "miss you の [s] が [ʃ] に近づいてよい。you を落とさない", "model": null, "task": true, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "does-she-know-that", "html": "<b class=\"st\">Does</b> she <b class=\"st\">know</b> that?", "text": "Does she know that?", "note": "", "ctx": "", "check": "does she の [z] が [ʒ] に近づいてよい", "model": null, "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "where-s-your-book", "html": "<b class=\"st\">Where&#x27;s</b> your <b class=\"st\">book</b>?", "text": "Where's your book?", "note": "", "ctx": "", "check": "where's your の [z]＋[j]。your を落とさない", "model": null, "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "have-you-finished-yet", "html": "Have you <b class=\"st\">fin</b>ished <b class=\"st\">yet</b>?", "text": "Have you finished yet?", "note": "", "ctx": "", "check": "finished yet：-ed の [t] と yet が [tʃ] にまとまってよい。過去の手がかりは残す", "model": null, "task": true, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "do-it-yourself", "html": "<b class=\"st\">Do</b> it your<b class=\"st\">self</b>!", "text": "Do it yourself!", "note": "", "ctx": "", "check": "it your の [t]＋[j] が [tʃ] に近づいてよい", "model": null, "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "they-married-last-year", "html": "They <b class=\"st\">mar</b>ried <b class=\"st\">last</b> <b class=\"st\">year</b>.", "text": "They married last year.", "note": "", "ctx": "", "check": "last year の [t]＋[j]。last を「ラスト」と切らない", "model": null, "task": true, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "did-you-really", "html": "<b class=\"st\">Did</b> you <b class=\"st\">real</b>ly?", "text": "Did you really?", "note": "", "ctx": "", "check": "did you を三段階で：/d/＋/j/ → 軽い重なり → [dʒ]", "model": null, "task": true, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "i-ll-send-you-some", "html": "I&#x27;ll <b class=\"st\">send</b> you <b class=\"st\">some</b>.", "text": "I'll send you some.", "note": "", "ctx": "", "check": "send you の [d]＋[j] が [dʒ] に近づいてよい", "model": null, "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "can-you-bend-your-knee", "html": "Can you <b class=\"st\">bend</b> your <b class=\"st\">knee</b>?", "text": "Can you bend your knee?", "note": "", "ctx": "", "check": "bend your の [d]＋[j]。your を落とさない", "model": null, "task": true, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}, {"id": "she-hasn-t-telephoned-yet", "html": "She <b class=\"st\">has</b>n&#x27;t <b class=\"st\">tel</b>ephoned <b class=\"st\">yet</b>.", "text": "She hasn't telephoned yet.", "note": "", "ctx": "", "check": "telephoned yet：-ed の [d] と yet。過去の手がかりは残す", "model": null, "task": false, "area": "閉鎖を保って次の音へ移る", "maxSec": 8}]}], "task": {"testId": "l09-task", "title": "第9回 協調調音と同化の発音課題"}, "analysis": true});</script>
+</body></html>
