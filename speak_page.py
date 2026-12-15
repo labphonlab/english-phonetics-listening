@@ -20,7 +20,7 @@ LIC_URL = {"CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/deed.
            "CC0": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja", "Public domain": ""}
 
 AREA = {3: "重要な音素対立を保つ", 4: "母音挿入を必要に応じて抑える", 5: "語強勢と弱音節を対照させる",
-        6: "文の卓立とリズム", 7: "機能語を弱く・短縮形を一続きに", 8: "語の境目で止めずにつなぐ", 9: "閉鎖を保って次の音へ移る", "focus": "文脈に合う核を置く"}
+        6: "文の卓立とリズム", 7: "機能語を弱く・短縮形を一続きに", 8: "語の境目で止めずにつなぐ", 9: "閉鎖を保って次の音へ移る", 10: "聞き手が回復できる範囲で弱める", "focus": "文脈に合う核を置く"}
 
 
 def P(text, check, model=None, note="", ctx="", sec=None):
@@ -462,7 +462,75 @@ L9 = {
 L9["task"] = ["in principle", "not yet", "sudden", "candle", "hot dog", "picture", "We'll miss you.", "Did you really?", "Have you finished yet?",
               "Can you bend your knee?", "They married last year."]
 
-LECTURES = {3: L3, 4: L4, 5: L5, 6: L6, 7: L7, 8: L8, 9: L9}
+# ---------------------------------------------------------------- 第10回 弱化と脱落
+L10 = {
+    "lecture": "第10回", "topic": "弱化と脱落", "view": "spec",
+    "sections": [
+        ("弱い母音の語", "お手本は公開ライセンスの1語ずつの辞書読みです。まず完全な形で、次に弱い母音を短くした会話の形で、の二通りで言います。短い形を作ること自体を目標にしません（教科書 1.1・3.1・3.7）。", [
+            P("chocolate", "3音節 choc-o-late と 2音節 choc-late の両方で。-cl- の間に「コ」を入れない", "us_chocolate", "チョコレート"),
+            P("family", "fam-i-ly と fam-ly の両方で。強勢は fam", "us_family", "家族"),
+            P("temperature", "4音節と3音節（temp-ra-ture）の両方で。-pr- の間に母音を入れない", "us_temperature", "温度"),
+            P("comfortable", "comf-ta-ble の3音節にしてよい。落ちるのは for の母音", "us_comfortable", "快適な"),
+            P("interesting", "in-tres-ting の3音節にしてよい。強勢は in", "us_interesting", "面白い"),
+            P("several", "sev-ral の2音節にしてよい", "us_several", "いくつかの"),
+            P("every", "ev-ry の2音節にしてよい", "us_every", "すべての"),
+            P("different", "dif-rent の2音節にしてよい", "us_different", "違う"),
+        ]),
+        ("語頭の弱い母音", "最初の母音には強勢がありません。ごく短くしてよいですが、強勢のある音節（-pose・-lice）をはっきり言って、語が分かるようにします（教科書 2.2・3.6）。", [
+            P("suppose", "su- をごく短く。-pose を強く長く", "us_suppose", "思う"),
+            P("police", "po- をごく短く。please と区別できるように -lice の母音を長く", "us_police", "警察"),
+            P("perhaps", "per- を短く。-haps を強く", "us_perhaps", "たぶん"),
+            P("potato", "po- を短く。-ta- を強く", "us_potato", "じゃがいも"),
+            P("tonight", "to- を短く。-night を強く", "us_tonight", "今夜"),
+            P("tomorrow", "to- を短く。-mor- を強く", "us_tomorrow", "明日"),
+        ]),
+        ("/t/・/d/ をはさむ句", "子音にはさまれた /t/・/d/ を、まず全部の子音を意識して、次に会話の速さで言います。脱落を無理に作らず、語が聞き手に分かることを優先します（教科書 1.3・2.3・2.4・3.2）。", [
+            P("just now", "まず just の t まで言う。会話の速さでは t の破裂が弱くなってよい", "ll_just_now", "たった今"),
+            P("the next day", "next の t は閉じるだけでよい。「ネクスト・デイ」と母音を入れない", "ll_the_next_day", "その翌日"),
+            P("last night", "last の t から night の n へ。t の後に母音を入れない", "ll_last_night_fnl", "昨夜"),
+            P("best man", "best の t から m へ", "ll_best_man_fnl", "新郎の付添人"),
+            P("first floor", "first の t から f へ", "ll_first_floor", "1階"),
+            P("old boy", "old の d から b へ。「オールド」と d の後に母音を入れない", "ll_old_boy_fnl", "やあ君"),
+            P("next door", "next の t、door の d。子音の間に母音を入れない", "ll_next_door_ssq", "隣の家"),
+        ]),
+        ("否定の短縮形", "t が弱くなっても、否定は [n] と母音の長さで伝えます。肯定と取り違えられない言い方を目指します（教科書 1.5・2.3・3.4）。", [
+            P("wouldn't", "d の後に母音を入れずに [n] へ。would と区別できるように", "us_wouldn_t", "〜ないだろう"),
+            P("couldn't", "could と区別できるように [n] をはっきり", "us_couldn_t", "〜できなかった"),
+            P("can't", "can より母音を長めに。t は弱くてよい", "us_can_t", "できない"),
+            P("doesn't", "z の後に母音を入れずに [n] へ", "us_doesn_t", "〜しない"),
+            P("don't know", "don't の t は弱くてよい。[n] から know の [n] へつなぐ", "us_don_t_know", "知らない"),
+            P("I don't know", "I を軽く、don't know をまとまりで", "us_I_don_t_know", "知らない"),
+        ]),
+        ("文・句の中で", "お手本の録音はありません。*太字*が強く読む語。完全に近い読み、弱い母音や子音を短くした読み、会話的な読みの三段階で録音し、どの段階でも語と意味が分かるか確かめます（教科書 3.2・3.3・3.6・3.9）。", [
+            P("*kept* *back*", "kept の t は閉じるだけでよい。p・t・b の間に母音を入れない", sec=6),
+            P("*baked* *bread*", "過去の -ed の [t] の手がかりを残す。bake bread にならないように", sec=6),
+            P("*doesn't* *know*", "does know と取り違えられないように [n] を残す", sec=6),
+            P("*mustn't* *tell*", "must の t は弱くてよい。[n] は残す", sec=6),
+            P("*wouldn't* *go*", "[n] を残して go へ", sec=6),
+            P("What do you *call* it?", "what do you を弱く速く。call を強く", sec=8),
+            P("*Call* him to*night*.", "him の h が落ちて call him が [kɔːlɪm] になってよい。him が分かること", sec=8),
+            P("I *sup*pose it's *health*ier.", "suppose の su- を短く。-pose を強く", sec=8),
+            P("I've had *sev*eral *of*fers.", "several を2音節にしてよい", sec=8),
+            P("I *don't* *sup*pose you'd be *in*terested.", "don't の t、interested の弱い母音。否定は伝わるように", sec=10),
+        ]),
+    ],
+    "test": [
+        T("chocolate", "強勢は第1音節。-cl- の間に「コ」を入れない（3音節でも2音節でもよい）"),
+        T("comfortable", "強勢は第1音節。落ちてよいのは for の母音。-ta-ble を「テーブル」にしない"),
+        T("temperature", "強勢は第1音節。-pr- の間に母音を入れない"),
+        T("suppose", "su- を短く、-pose を強く長く"),
+        T("police", "po- を短く、-lice をはっきり（please と区別できる）"),
+        T("just now", "子音の間に母音を入れない。just と now が聞き取れる"),
+        T("the next day", "next の t は弱くてよいが、next が回復できる"),
+        T("doesn't know", "否定の [n] を残す。does know と取り違えられない"),
+        T("Call him tonight.", "call him を一続きに（/h/ が落ちてよい）。him と tonight が聞き取れる"),
+        T("What do you call it?", "what do you を弱く、call を強く。意味が回復できる"),
+    ],
+}
+L10["task"] = ["chocolate", "temperature", "comfortable", "suppose", "police", "just now", "last night", "I don't know", "doesn't know",
+               "Call him tonight.", "What do you call it?"]
+
+LECTURES = {3: L3, 4: L4, 5: L5, 6: L6, 7: L7, 8: L8, 9: L9, 10: L10}
 
 
 # ---------------------------------------------------------------- HTML

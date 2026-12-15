@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8C3A26">
+<title>弱化と脱落を聞いて練習</title>
+<style>
+:root{--bg:#F6F4EF;--card:#FFFFFF;--ink:#1B2238;--sub:#5B6573;--line:#E2DED5;--btn:#F2A93B;--btn-ink:#1B2238;--btn-on:#D98A12;
+--a:#1F8A7D;--b:#D6452B;--band:#2B3A67;--band-ink:#FFFFFF;--hd:#8C3A26;--ok:#1F8A7D;--ng:#D6452B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181F;--card:#1F242E;--ink:#ECEEF2;--sub:#A3ABB8;--line:#323947;
+--btn:#E9A23A;--btn-ink:#1B1B1B;--btn-on:#FFC266;--a:#4CC3B3;--b:#FF7A63;--band:#2B3A67;--hd:#B9584A}}
+:root[data-theme="dark"]{--bg:#15181F;--card:#1F242E;--ink:#ECEEF2;--sub:#A3ABB8;--line:#323947;--btn:#E9A23A;--btn-ink:#1B1B1B;--btn-on:#FFC266;--a:#4CC3B3;--b:#FF7A63;--hd:#B9584A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;
+line-height:1.6;font-size:17px;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--hd);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 16px}
+header p{margin:0;font-size:14px;opacity:.85}
+header h1{margin:2px 0 0;font-size:24px;line-height:1.3}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{flex:1;text-align:center;padding:8px 4px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:var(--card);white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:0 16px}
+section{padding-top:8px;scroll-margin-top:56px}
+h2{font-size:21px;margin:22px 0 6px;line-height:1.35}
+h2 .no{display:inline-block;margin-right:8px;color:var(--hd)}
+.lead{color:var(--sub);font-size:15px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+h3.ipa{margin:0 0 8px;font-size:19px;color:var(--sub);font-family:"Arial Unicode MS","Lucida Grande","Noto Sans",sans-serif;font-weight:700}
+.pair{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:stretch}
+.pair+.res{min-height:0;margin:2px 0 8px;font-size:15px;text-align:center}
+.res:empty{margin:0 0 8px}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation}
+.w{min-height:64px;border:0;border-radius:14px;background:var(--btn);color:var(--btn-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;
+box-shadow:0 2px 0 rgba(0,0,0,.15);transition:transform .06s}
+.w .en{font-size:21px;font-weight:700;line-height:1.15}
+.w .en::before{content:"▶ ";font-size:13px;vertical-align:2px}
+.w .ja{font-size:13px;line-height:1.3;opacity:.85}
+.w .na{font-size:12px}
+.w:active,.w.on{transform:translateY(1px);background:var(--btn-on)}
+.w.off{background:var(--line);color:var(--sub);box-shadow:none}
+.w.off .en::before{content:""}
+.q{min-height:64px;width:64px;border:2px solid var(--btn);border-radius:14px;background:transparent;color:var(--ink);font-size:13px;font-weight:700;line-height:1.2;padding:4px}
+.q:active,.q.on{background:var(--btn);color:var(--btn-ink)}
+.pair.ask .w{outline:3px dashed var(--btn);outline-offset:2px}
+.ok{color:var(--ok);font-weight:700}.ng{color:var(--ng);font-weight:700}
+.sent{margin:0 0 10px;font-size:18px;line-height:1.5;display:flex;gap:10px}
+.sent .n{font-weight:700;color:var(--sub);font-style:normal}
+.ca{color:var(--a)}.cb{color:var(--b)}
+.sub{font-size:14px;color:var(--sub);margin:6px 0 6px}
+.point{background:var(--band);color:var(--band-ink);border-radius:12px;padding:12px 14px;font-size:15px;margin:4px 0 8px}
+.point b{color:#F2A93B;margin-right:10px}
+.notes{color:var(--sub);font-size:13px;padding-left:20px;margin:6px 0 0}
+footer{max-width:640px;margin:28px auto 0;padding:0 16px 32px;color:var(--sub);font-size:13px}
+footer h2{font-size:16px;color:var(--ink)}
+footer table{width:100%;border-collapse:collapse;font-size:12.5px}
+footer td{border-top:1px solid var(--line);padding:5px 4px;vertical-align:top}
+footer a{color:inherit}
+details summary{cursor:pointer;font-weight:600;color:var(--ink);padding:6px 0}
+@media (max-width:360px){.w .en{font-size:18px}.q{width:54px}}
+
+h3{margin:0 0 8px;font-size:17px}h3.mt{margin-top:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-bottom:6px}
+.row .w{min-height:58px;padding:6px 4px}.row .w .en{font-size:16px}.row .w .en::before{font-size:11px}
+.row .w .ja{font-size:12px}
+.pair .w .en{font-size:18px}.pair .w .ja{font-size:12px}
+.pair+.res{margin:2px 0 6px}
+.sub{font-size:14px;color:var(--sub);margin:4px 0 10px}
+nav{gap:6px;overflow-x:auto;padding:8px 12px}nav a{flex:1 0 auto;padding:8px 10px;font-size:14px}
+</style></head>
+<body>
+<header><p>英語音声学　第10回</p><h1>弱化と脱落を聞いて練習</h1></header>
+<nav><a href="#weak">弱い母音</a><a href="#pre">語頭</a><a href="#syl">縮約</a><a href="#td">/t/・/d/</a><a href="#h">/h/</a><a href="#neg">否定</a><a href="#lex">語彙化</a><a href="speak.html">話して練習</a><a href="#credits">出典</a></nav>
+<main>
+<section id="weak"><h2><span class="no">1</span>弱い母音が短くなる語</h2>
+<p class="lead">強勢のない母音は、短く、あいまいになり、条件によっては独立した音節として聞こえにくくなります。辞書で（　）に入っている母音は、省略されうる母音です。たとえば temperature /ˈtemp(ə)rətʃɚ/ は4音節にも3音節にもなります。つづりの母音字の数が、そのまま音節数になるわけではありません（教科書 1.1・1.2・3.1・3.7）。</p><div class="card">
+<h3>-ral・-nal・-nable・-ment など</h3><div class="row"><button class="w" data-a="audio/us_temperature.mp3"><span class="en">temperature</span><span class="ja">温度</span></button><button class="w" data-a="audio/us_general.mp3"><span class="en">general</span><span class="ja">一般的な</span></button><button class="w" data-a="audio/us_natural.mp3"><span class="en">natural</span><span class="ja">自然な</span></button><button class="w" data-a="audio/us_national.mp3"><span class="en">national</span><span class="ja">国の</span></button><button class="w" data-a="audio/us_fashionable.mp3"><span class="en">fashionable</span><span class="ja">流行の</span></button><button class="w" data-a="audio/us_government.mp3"><span class="en">government</span><span class="ja">政府</span></button><button class="w" data-a="audio/us_usually.mp3"><span class="en">usually</span><span class="ja">ふつうは</span></button><button class="w" data-a="audio/us_easily.mp3"><span class="en">easily</span><span class="ja">簡単に</span></button><button class="w" data-a="audio/us_liberal.mp3"><span class="en">liberal</span><span class="ja">自由な</span></button><button class="w" data-a="audio/us_mineral.mp3"><span class="en">mineral</span><span class="ja">鉱物</span></button><button class="w" data-a="audio/us_personal.mp3"><span class="en">personal</span><span class="ja">個人の</span></button></div>
+<h3 class="mt">ほかの語</h3><div class="row"><button class="w" data-a="audio/us_history.mp3"><span class="en">history</span><span class="ja">歴史</span></button><button class="w" data-a="audio/us_memory.mp3"><span class="en">memory</span><span class="ja">記憶</span></button><button class="w" data-a="audio/us_library.mp3"><span class="en">library</span><span class="ja">図書館</span></button><button class="w" data-a="audio/us_probably.mp3"><span class="en">probably</span><span class="ja">たぶん</span></button><button class="w" data-a="audio/us_favorite.mp3"><span class="en">favorite</span><span class="ja">お気に入りの</span></button><button class="w" data-a="audio/us_business.mp3"><span class="en">business</span><span class="ja">仕事</span></button><button class="w" data-a="audio/us_vegetable.mp3"><span class="en">vegetable</span><span class="ja">野菜</span></button></div>
+<p class="sub">どれも同じ話者（Dvortygirl さん、アメリカ英語）の1語ずつの辞書読みです。辞書読みは完全な形に近いことが多いので、「この話者は何音節で言ったか」を自分で数えてみましょう。</p></div>
+<div class="point"><b>ポイント</b>短い形と完全な形は、どちらも辞書が認める形。会話の速さで、短い形が増える。</div></section>
+<section id="pre"><h2><span class="no">2</span>語頭の弱い母音</h2>
+<p class="lead">suppose・police・potato の最初の母音は、強勢がないので、とても短くなることがあります。police が please のように、suppose が [spoʊz] のように聞こえることもあります。ただし、いつも消えるわけではありません（教科書 2.2・3.6）。</p><div class="card">
+<div class="row"><button class="w" data-a="audio/us_suppose.mp3"><span class="en">suppose</span><span class="ja">思う</span></button><button class="w" data-a="audio/us_police.mp3"><span class="en">police</span><span class="ja">警察</span></button><button class="w" data-a="audio/us_perhaps.mp3"><span class="en">perhaps</span><span class="ja">たぶん</span></button><button class="w" data-a="audio/us_potato.mp3"><span class="en">potato</span><span class="ja">じゃがいも</span></button><button class="w" data-a="audio/us_tonight.mp3"><span class="en">tonight</span><span class="ja">今夜</span></button><button class="w" data-a="audio/us_tomorrow.mp3"><span class="en">tomorrow</span><span class="ja">明日</span></button><button class="w" data-a="audio/us_believe.mp3"><span class="en">believe</span><span class="ja">信じる</span></button></div>
+<p class="sub">最初の子音の後に、母音がどれくらい聞こえるか、聞き比べましょう。</p></div>
+<div class="point"><b>ポイント</b>強勢のある音節（-pose・-lice・-ta-）がはっきり聞こえれば、語は回復できる。</div></section>
+<section id="syl"><h2><span class="no">3</span>語ごとに決まった縮約</h2>
+<p class="lead">every・family・different などは、会話では音節が一つ少なく発音されることがよくあります。どこが落ちるかは語ごとに決まっていて、comfortable は2番目の for の母音が落ちて comf-ta-ble になります（教科書 2.6・3.10）。</p><div class="card">
+<div class="row"><button class="w" data-a="audio/us_every.mp3"><span class="en">every</span><span class="ja">すべての</span></button><button class="w" data-a="audio/us_family.mp3"><span class="en">family</span><span class="ja">家族</span></button><button class="w" data-a="audio/us_chocolate.mp3"><span class="en">chocolate</span><span class="ja">チョコレート</span></button><button class="w" data-a="audio/us_camera.mp3"><span class="en">camera</span><span class="ja">カメラ</span></button><button class="w" data-a="audio/us_interest.mp3"><span class="en">interest</span><span class="ja">興味</span></button><button class="w" data-a="audio/us_interesting.mp3"><span class="en">interesting</span><span class="ja">面白い</span></button><button class="w" data-a="audio/us_comfortable.mp3"><span class="en">comfortable</span><span class="ja">快適な</span></button><button class="w" data-a="audio/us_different.mp3"><span class="en">different</span><span class="ja">違う</span></button><button class="w" data-a="audio/us_several.mp3"><span class="en">several</span><span class="ja">いくつかの</span></button></div>
+<p class="sub">every 3→2、family 3→2、chocolate 3→2、camera 3→2、interest 3→2、interesting 4→3、comfortable 4→3、different 3→2、several 3→2。数字は辞書の完全な形→短い形の音節数です。</p></div>
+<div class="point"><b>ポイント</b>どの音節が落ちるかは、つづりからではなく、語ごとに覚える。</div></section>
+<section id="td"><h2><span class="no">4</span>/t/・/d/ の脱落が起こりうる句</h2>
+<p class="lead">子音にはさまれた /t/・/d/ は、破裂が弱くなったり、聞こえなくなったりすることがあります。just now の t、old man の d などです。ただし、閉鎖の長さや前の母音に手がかりが残ることも多く、話者や話す速さで変わります（教科書 1.3・2.3・2.4・3.2・3.5・3.8）。</p><div class="card">
+<h3>話者A（Vealhurl さん、イギリス英語）</h3><div class="row"><button class="w" data-a="audio/ll_just_now.mp3"><span class="en">just now</span><span class="ja">たった今</span></button><button class="w" data-a="audio/ll_the_next_day.mp3"><span class="en">the next day</span><span class="ja">その翌日</span></button><button class="w" data-a="audio/ll_next_to.mp3"><span class="en">next to</span><span class="ja">〜の隣に</span></button><button class="w" data-a="audio/ll_best_friend.mp3"><span class="en">best friend</span><span class="ja">親友</span></button><button class="w" data-a="audio/ll_first_floor.mp3"><span class="en">first floor</span><span class="ja">1階（英）</span></button><button class="w" data-a="audio/ll_first_aid.mp3"><span class="en">first aid</span><span class="ja">応急手当</span></button><button class="w" data-a="audio/ll_last_mile.mp3"><span class="en">last mile</span><span class="ja">最後の1マイル</span></button><button class="w" data-a="audio/ll_music_stand.mp3"><span class="en">music stand</span><span class="ja">譜面台</span></button><button class="w" data-a="audio/ll_old_wives__tale.mp3"><span class="en">old wives&#x27; tale</span><span class="ja">迷信</span></button><button class="w" data-a="audio/ll_ladies_first.mp3"><span class="en">ladies first</span><span class="ja">女性が先に</span></button><button class="w" data-a="audio/ll_you_can_t_teach_an_old_dog_new_tricks.mp3"><span class="en">you can&#x27;t teach an old dog new tricks</span><span class="ja">老犬に芸は仕込めない</span></button></div>
+<h3 class="mt">話者B（Flame, not lame さん）</h3><div class="row"><button class="w" data-a="audio/ll_last_night_fnl.mp3"><span class="en">last night</span><span class="ja">昨夜</span></button><button class="w" data-a="audio/ll_last_words_fnl.mp3"><span class="en">last words</span><span class="ja">最期の言葉</span></button><button class="w" data-a="audio/ll_best_man_fnl.mp3"><span class="en">best man</span><span class="ja">新郎の付添人</span></button><button class="w" data-a="audio/ll_old_boy_fnl.mp3"><span class="en">old boy</span><span class="ja">やあ君（呼びかけ）</span></button><button class="w" data-a="audio/ll_old_maid_fnl.mp3"><span class="en">old maid</span><span class="ja">オールドミス（古い言い方）</span></button><button class="w" data-a="audio/ll_old_chap_fnl.mp3"><span class="en">old chap</span><span class="ja">やあ君（英・古風）</span></button><button class="w" data-a="audio/ll_how_old_are_you_fnl.mp3"><span class="en">how old are you?</span><span class="ja">何歳？</span></button><button class="w" data-a="audio/ll_boy_next_door_fnl.mp3"><span class="en">boy next door</span><span class="ja">隣の男の子</span></button><button class="w" data-a="audio/ll_old_man_yells_at_cloud_fnl.mp3"><span class="en">old man yells at cloud</span><span class="ja">老人が雲に怒鳴る（ネットの決まり文句）</span></button><button class="w" data-a="audio/ll_mind_your_own_beeswax_fnl.mp3"><span class="en">mind your own beeswax</span><span class="ja">余計なお世話</span></button></div>
+<h3 class="mt">ほかの話者</h3><div class="row"><button class="w" data-a="audio/ll_next_door_ssq.mp3"><span class="en">next door</span><span class="ja">隣の家</span></button><button class="w" data-a="audio/ll_best_man_nk.mp3"><span class="en">best man</span><span class="ja">新郎の付添人</span></button><button class="w" data-a="audio/ll_last_year_nn.mp3"><span class="en">last year</span><span class="ja">去年</span></button></div>
+<p class="sub">next day・first day・most people など教科書の例は録音が無いので、同じ「子音＋/t, d/＋子音」の句で聞きます。best man は2人の話者で聞き比べられます。next door は Snowwsquire さん、best man の2つ目は Neshkatrapati さん、last year は Neøn さんの録音です。</p></div>
+<div class="point"><b>ポイント</b>「聞こえない」と「ない」は別。t・d がどう聞こえたか、自分で記録してみよう。</div></section>
+<section id="h"><h2><span class="no">5</span>機能語の /h/</h2>
+<p class="lead">he・him・his・her や助動詞の has・had は、文の途中で強勢がないと /h/ が落ちることがあります。Call him. が [kɔːlɪm] のように、前の子音とつながります。1語ずつの辞書読みでは /h/ は残ります（教科書 2.5）。</p><div class="card">
+<h3>1語ずつ（辞書読み）</h3><div class="row"><button class="w" data-a="audio/us_he.mp3"><span class="en">he</span><span class="ja">彼は</span></button><button class="w" data-a="audio/us_him.mp3"><span class="en">him</span><span class="ja">彼を</span></button><button class="w" data-a="audio/us_his.mp3"><span class="en">his</span><span class="ja">彼の</span></button><button class="w" data-a="audio/us_her.mp3"><span class="en">her</span><span class="ja">彼女を・の</span></button><button class="w" data-a="audio/us_has.mp3"><span class="en">has</span><span class="ja">持っている・〜した</span></button><button class="w" data-a="audio/us_had.mp3"><span class="en">had</span><span class="ja">持っていた・〜していた</span></button></div>
+<h3 class="mt">文・句の中で</h3><div class="row"><button class="w" data-a="audio/ll_I_hardly_know_her_fnl.mp3"><span class="en">I hardly know her.</span><span class="ja">彼女のことはほとんど知らない</span></button><button class="w" data-a="audio/ll_peace_be_upon_him.mp3"><span class="en">peace be upon him</span><span class="ja">彼に平安あれ</span></button></div>
+<p class="sub">Tell him.・Give her a call. など教科書の例は録音が無いので、know her・upon him で聞きます。I hardly know her は Flame, not lame さんの録音です。</p></div>
+<div class="point"><b>ポイント</b>/h/ が保持されやすいのは、引用形・対比の焦点・発話の頭。</div></section>
+<section id="neg"><h2><span class="no">6</span>否定の手がかり</h2>
+<p class="lead">wouldn't・can't の t は弱くなりやすい音ですが、否定は [n] の鼻音、母音の長さ、リズムでも伝わります。同じ話者の肯定と否定を聞き比べましょう。<b>どっち？</b> を押すと、どちらかが流れます（教科書 1.5・2.3・3.4）。</p><div class="card">
+<div class="pair"><button class="w" data-a="audio/us_would.mp3"><span class="en">would</span><span class="ja">〜だろう</span></button><button class="w" data-a="audio/us_wouldn_t.mp3"><span class="en">wouldn&#x27;t</span><span class="ja">〜ないだろう</span></button><button class="q" data-pair="audio/us_would.mp3|audio/us_wouldn_t.mp3" data-words="would|wouldn&#x27;t" aria-label="would か wouldn&#x27;t のどちらかが流れる">どっち？</button></div><p class="res" aria-live="polite"></p>
+<div class="pair"><button class="w" data-a="audio/us_could.mp3"><span class="en">could</span><span class="ja">〜できた</span></button><button class="w" data-a="audio/us_couldn_t.mp3"><span class="en">couldn&#x27;t</span><span class="ja">〜できなかった</span></button><button class="q" data-pair="audio/us_could.mp3|audio/us_couldn_t.mp3" data-words="could|couldn&#x27;t" aria-label="could か couldn&#x27;t のどちらかが流れる">どっち？</button></div><p class="res" aria-live="polite"></p>
+<div class="pair"><button class="w" data-a="audio/us_can.mp3"><span class="en">can</span><span class="ja">できる</span></button><button class="w" data-a="audio/us_can_t.mp3"><span class="en">can&#x27;t</span><span class="ja">できない</span></button><button class="q" data-pair="audio/us_can.mp3|audio/us_can_t.mp3" data-words="can|can&#x27;t" aria-label="can か can&#x27;t のどちらかが流れる">どっち？</button></div><p class="res" aria-live="polite"></p>
+<div class="pair"><button class="w" data-a="audio/us_is.mp3"><span class="en">is</span><span class="ja">〜である</span></button><button class="w" data-a="audio/us_isn_t.mp3"><span class="en">isn&#x27;t</span><span class="ja">〜でない</span></button><button class="q" data-pair="audio/us_is.mp3|audio/us_isn_t.mp3" data-words="is|isn&#x27;t" aria-label="is か isn&#x27;t のどちらかが流れる">どっち？</button></div><p class="res" aria-live="polite"></p>
+<div class="pair"><button class="w" data-a="audio/us_was.mp3"><span class="en">was</span><span class="ja">〜だった</span></button><button class="w" data-a="audio/us_wasn_t.mp3"><span class="en">wasn&#x27;t</span><span class="ja">〜でなかった</span></button><button class="q" data-pair="audio/us_was.mp3|audio/us_wasn_t.mp3" data-words="was|wasn&#x27;t" aria-label="was か wasn&#x27;t のどちらかが流れる">どっち？</button></div><p class="res" aria-live="polite"></p>
+<div class="pair"><button class="w" data-a="audio/us_have.mp3"><span class="en">have</span><span class="ja">〜した（完了）</span></button><button class="w" data-a="audio/us_haven_t.mp3"><span class="en">haven&#x27;t</span><span class="ja">〜していない</span></button><button class="q" data-pair="audio/us_have.mp3|audio/us_haven_t.mp3" data-words="have|haven&#x27;t" aria-label="have か haven&#x27;t のどちらかが流れる">どっち？</button></div><p class="res" aria-live="polite"></p>
+<h3 class="mt">ほかの否定の短縮形</h3><div class="row"><button class="w" data-a="audio/us_don_t.mp3"><span class="en">don&#x27;t</span><span class="ja">〜しない</span></button><button class="w" data-a="audio/us_doesn_t.mp3"><span class="en">doesn&#x27;t</span><span class="ja">〜しない（3単現）</span></button><button class="w" data-a="audio/us_didn_t.mp3"><span class="en">didn&#x27;t</span><span class="ja">〜しなかった</span></button><button class="w" data-a="audio/us_won_t.mp3"><span class="en">won&#x27;t</span><span class="ja">〜しないだろう</span></button><button class="w" data-a="audio/us_shouldn_t.mp3"><span class="en">shouldn&#x27;t</span><span class="ja">〜すべきでない</span></button><button class="w" data-a="audio/us_aren_t.mp3"><span class="en">aren&#x27;t</span><span class="ja">〜でない</span></button></div>
+<h3 class="mt">句の中で</h3><div class="row"><button class="w" data-a="audio/us_don_t_know.mp3"><span class="en">don&#x27;t know</span><span class="ja">知らない</span></button><button class="w" data-a="audio/us_I_don_t_know.mp3"><span class="en">I don&#x27;t know</span><span class="ja">知らない</span></button><button class="w" data-a="audio/ll_don_t_mind_if_I_do_sp.mp3"><span class="en">don&#x27;t mind if I do</span><span class="ja">じゃあ遠慮なく</span></button></div>
+<p class="sub">肯定・否定の対と「ほかの否定」は Dvortygirl さん、don't know・I don't know は Steve Shives さん、don't mind if I do は Sapaa さんの録音です。can't come・won't let・shan't は録音がありません。</p></div>
+<div class="point"><b>ポイント</b>t が聞こえなくても、否定は伝わる。伝わらなくなるほど弱めない。</div></section>
+<section id="lex"><h2><span class="no">7</span>語彙化した縮約</h2>
+<p class="lead">kinda（kind of）・gonna（going to）・wanna（want to）・gimme（give me）は、よく使われるうちに縮まって、つづりにもなった形です。一般的な /t/・/d/ の脱落の規則の例としては使いません。and は1語で言うと完全な母音ですが、rock and roll のような句の中では [ən]・[n] になります（教科書 2.1・2.4）。</p><div class="card">
+<div class="row"><button class="w" data-a="audio/us_and.mp3"><span class="en">and</span><span class="ja">そして（1語の形）</span></button><button class="w" data-a="audio/us_kinda.mp3"><span class="en">kinda</span><span class="ja">kind of</span></button><button class="w" data-a="audio/us_gonna.mp3"><span class="en">gonna</span><span class="ja">going to</span></button><button class="w" data-a="audio/us_wanna.mp3"><span class="en">wanna</span><span class="ja">want to</span></button><button class="w" data-a="audio/us_gimme.mp3"><span class="en">gimme</span><span class="ja">give me</span></button></div>
+<p class="sub">どれも Dvortygirl さんの録音です。</p></div>
+<div class="point"><b>ポイント</b>決まった縮約形は「その語の形」として覚え、ほかの語に広げない。</div>
+<p class="notes">授業スライドの語・句・文（Want a piece of chocolate cake?・kept back・Call him. など、深澤 2015 の音声）は、著作権の都合で授業中だけ再生します。公開ライセンスの録音には教科書の例そのものが少ないので、このページは同じ型の語・句で練習します。</p></section>
+</main>
+<footer id="credits">
+<h2>音声の出典</h2>
+<p>音声はすべて Wikimedia Commons（Lingua Libre を含む）で公開されている録音です。授業用に、前後の無音を切り、音量をそろえ、MP3 に変換しました。CC BY-SA の録音を加工した音声は、同じライセンス（CC BY-SA）で利用できます。話者名から Commons の元ファイルに移れます。</p>
+<details><summary>一覧を開く（92 件）</summary>
+<table><tbody>
+<tr><td>temperature</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-temperature.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>general</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-general.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>natural</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-natural.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>national</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-national.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>fashionable</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-fashionable.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>government</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-government.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>usually</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-usually.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>easily</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-easily.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>liberal</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-liberal.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>mineral</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-mineral.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>personal</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-personal.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>history</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-history.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>memory</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-memory.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>library</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-library.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>probably</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-probably.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>favorite</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-favorite.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>business</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-business.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>vegetable</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-vegetable.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>suppose</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-suppose.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>police</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-police.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>perhaps</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-perhaps.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>potato</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-potato.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>tonight</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-tonight.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>tomorrow</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-tomorrow.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>believe</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-believe.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>every</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-every.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>family</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-family.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>chocolate</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-chocolate.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>camera</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-camera.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>interest</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-interest.ogg">Dvortygirl</a></td><td>Public domain</td></tr>
+<tr><td>interesting</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-interesting.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>comfortable</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-comfortable.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>different</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-different.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>several</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-several.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>just now</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-just_now.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>the next day</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-the_next_day.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>next to</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-next_to.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>best friend</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-best_friend.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>first floor</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-first_floor.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>first aid</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-first_aid.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>last mile</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-last_mile.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>music stand</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-music_stand.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>old wives&#x27; tale</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-old_wives&#x27;_tale.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>ladies first</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-ladies_first.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>you can&#x27;t teach an old dog new tricks</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-you_can&#x27;t_teach_an_old_dog_new_tricks.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>last night</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-last_night.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>last words</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-last_words.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>best man</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-best_man.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>old boy</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-old_boy.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>old maid</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-old_maid.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>old chap</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-old_chap.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>how old are you</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-how_old_are_you.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>boy next door</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-boy_next_door.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>old man yells at cloud</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-old_man_yells_at_cloud.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>mind your own beeswax</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-mind_your_own_beeswax.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>next door</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Snowwsquire-next_door.wav">Snowwsquire</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>best man</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Neshkatrapati-best_man.wav">Neshkatrapati</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>last year</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Neøn-last_year.wav">Neøn</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>he</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-he.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>him</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-him.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>his</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-his.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>her</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-her.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>has</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-has.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>had</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-had.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>I hardly know her</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-I_hardly_know_her.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>peace be upon him</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-peace_be_upon_him.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>would</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-would.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>wouldn&#x27;t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-wouldn&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>could</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-could.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>couldn&#x27;t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-couldn&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>can</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-can.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>can&#x27;t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-can&#x27;t.ogg">Dvortygirl</a></td><td>Public domain</td></tr>
+<tr><td>is</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-is.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>isn&#x27;t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-isn&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>was</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-was.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>wasn&#x27;t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-wasn&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>have</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-have.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>haven&#x27;t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-haven&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>don&#x27;t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-don&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>doesn&#x27;t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-doesn&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>didn&#x27;t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-didn&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>won&#x27;t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-won&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>shouldn&#x27;t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-shouldn&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>aren&#x27;t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-aren&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>don&#x27;t know</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-don&#x27;t_know.ogg">Steve Shives</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>I don&#x27;t know</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-I_don&#x27;t_know.ogg">Steve Shives</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>don&#x27;t mind if I do</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Sapaa-don&#x27;t_mind_if_I_do.wav">Sapaa</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>and</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-and.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>kinda</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-kinda.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>gonna</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-gonna.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>wanna</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-wanna.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>gimme</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-gimme.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+</tbody></table></details>
+<p>ページ：英語音声学（目白大学）授業資料</p>
+</footer>
+<script>
+let cur=null;const cache={};
+function aud(src){if(!cache[src]){cache[src]=new Audio(src);cache[src].preload="auto"}return cache[src]}
+function play(src,el){if(cur){cur.pause();cur.currentTime=0}const a=aud(src);cur=a;a.currentTime=0;
+ if(el){el.classList.add('on');a.onended=()=>el.classList.remove('on');setTimeout(()=>el.classList.remove('on'),1500)}
+ a.play().catch(()=>{})}
+document.addEventListener('click',e=>{
+ const w=e.target.closest('.w[data-a]');const q=e.target.closest('.q');
+ if(q){const pr=q.parentElement;const srcs=q.dataset.pair.split('|'),ws=q.dataset.words.split('|');
+  if(pr.dataset.ans===undefined||pr.dataset.ans===''){pr.dataset.ans=Math.random()<.5?0:1}
+  pr.classList.add('ask');pr.nextElementSibling.textContent='聞こえた方をタップ（もう一度：どっち？）';
+  play(srcs[+pr.dataset.ans],q);return}
+ if(w){const pr=w.parentElement;
+  if(pr.classList.contains('ask')){const ws=pr.querySelector('.q').dataset.words.split('|');const i=[...pr.querySelectorAll('.w')].indexOf(w);
+   const ok=i===+pr.dataset.ans;const r=pr.nextElementSibling;
+   r.innerHTML=ok?'<span class="ok">○ 正解</span>：'+ws[pr.dataset.ans]:'<span class="ng">× 今のは</span> '+ws[pr.dataset.ans];
+   pr.classList.remove('ask');pr.dataset.ans=''}
+  play(w.dataset.a,w)}
+});
+</script>
+</body></html>

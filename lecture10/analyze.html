@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F6F64">
+<title>弱化と脱落を話して練習（音声分析つき）</title>
+<link rel="stylesheet" href="../speak/speak.css?v=8a97faea">
+</head>
+<body>
+<header><p>英語音声学　第10回</p><h1>弱化と脱落を話して練習（音声分析つき）</h1></header>
+<main>
+<div class="banner" id="inapp" hidden></div>
+<div id="list-view">
+ <div class="card">
+  <p>項目をタップすると練習画面が開きます。<b>「お手本のあとに言う」</b>を押すと、お手本が流れ、終わると自動で録音が始まります。言い終わると録音が止まり、自分の声が流れます。<b>何回でも</b>録り直せます。<b>比べる</b>でお手本と自分の声を続けて聞きましょう。波形・声紋・声の高さ（F0）と強さの図で、お手本と自分の声を同じ時間目盛りで見比べられます。</p>
+  <p class="sub">録音はこのスマホの中だけで使います。送信するのは、課題で「決定」して「提出する」を押した録音だけです。静かな場所で、スマホを口から20 cmほど離して録音してください。</p>
+  <p class="summary" id="summary"></p>
+ </div>
+ <div class="card task" id="task" hidden>
+  <h2 style="margin-top:0"><span class="no">課題</span>第10回 弱化と脱落の発音課題</h2>
+  <p>「課題」の印がある <b>11</b> 項目を、納得いくまで練習してください。各項目で<b>「この録音に決定」</b>を押し、全部決めたらここで<b>提出</b>します。決定した録音はこのスマホに残るので、何日かに分けてもかまいません。</p>
+  <div class="banner" id="t-demo" hidden>送信先が未設定のため、いまはお試し表示です（録音は送られません）。</div>
+  <p class="taskprog" id="t-prog"></p>
+  <div class="bar"><i id="t-bar"></i></div>
+  <button class="btn2 block" id="t-next" type="button">次の未決定の課題へ →</button>
+  <p class="sent" id="t-sent" hidden></p>
+  <label for="sid">学籍番号</label>
+  <input id="sid" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：24A0001">
+  <label for="nm">氏名</label>
+  <input id="nm" autocomplete="name" placeholder="例：目白 花子">
+  <p class="err" id="t-err"></p>
+  <button class="main" id="t-send" type="button">提出する</button>
+  <div id="t-progress" hidden><div class="bar"><i id="t-sbar"></i></div><p class="sub" id="t-label"></p></div>
+ </div>
+ <div id="list"></div>
+ <p class="sub"><a href="speak.html" style="color:inherit;font-weight:700">図を出さない練習ページへ →</a>　｜　<a href="index.html" style="color:inherit">聞いて練習（第10回）へ</a></p>
+</div>
+<div id="item-view" hidden>
+ <div class="topbar"><button class="linkish" id="i-back" type="button">← 一覧</button><span class="count" id="i-count"></span></div>
+ <p class="secname" id="i-sec"></p>
+ <div class="card prompt"><p class="ctx" id="i-ctx" hidden></p><div class="text" id="i-text" lang="en"></div><p class="note" id="i-note" hidden></p></div>
+ <div class="check" id="i-check" hidden></div>
+ <button class="repeat" id="b-repeat" type="button"><i>▶ ●</i><span>お手本のあとに言う（自動で録音）</span></button>
+ <div class="ctrl">
+  <button id="b-model" type="button"><i>▶</i><span>お手本</span></button>
+  <button id="b-rec" class="rec" type="button"><i>●</i><span>録音</span></button>
+  <button id="b-self" type="button" disabled><i>▶</i><span>自分</span></button>
+  <button id="b-both" type="button" disabled><i>⇄</i><span>比べる</span></button>
+ </div>
+ <div class="meter" id="meter"><i></i></div>
+ <p class="msg" id="rec-msg" aria-live="polite"></p>
+ <div class="card decide" id="decide" hidden>
+  <p class="dlab">課題：提出する録音</p>
+  <p id="dec-state"></p>
+  <div class="row2"><button class="btn2 primary" id="b-decide" type="button">この録音に決定</button><button class="btn2" id="b-dplay" type="button" hidden>▶ 決定した録音</button></div>
+  <p class="sub" id="dec-rest"></p>
+  <button class="linkish" id="b-dnext" type="button">次の未決定の課題へ →</button>
+ </div>
+ <div class="tabs" id="tabs"><button type="button" data-view="wave">波形</button><button type="button" data-view="spec">声紋</button><button type="button" data-view="pitch">高さ（F0）・強さ</button></div>
+ <div class="plot" id="row-model"><div class="lab"><span>お手本</span><span id="d-model"></span></div><div class="cv"><canvas id="c-model"></canvas><div class="ph" id="ph-model" hidden></div></div></div>
+ <div class="plot"><div class="lab"><span>あなた</span><span id="d-self"></span></div><div class="cv"><canvas id="c-self"></canvas><div class="ph" id="ph-self" hidden></div></div></div>
+ <p class="legend" id="legend"></p>
+ <div class="card rate"><p>自己評価</p><div id="rate">
+  <button type="button" data-v="0"><b>0</b><span>まだ難しい</span></button>
+  <button type="button" data-v="1"><b>1</b><span>意識すればできる</span></button>
+  <button type="button" data-v="2"><b>2</b><span>安定してできる</span></button></div></div>
+ <div class="navrow"><button id="i-prev" type="button">← 前へ</button><button id="i-next" type="button">次へ →</button></div>
+</div>
+</main>
+<footer id="credits">
+<h2>お手本の音声の出典</h2>
+<p>お手本は Wikimedia Commons（Lingua Libre を含む）で公開されている録音です。授業用に前後の無音を切り、音量をそろえて MP3 にしました。CC BY-SA の録音を加工した音声は、同じライセンスで利用できます。話者名から Commons の元ファイルに移れます。</p>
+<details><summary>一覧を開く（27 件）</summary>
+<table><tbody>
+<tr><td>chocolate</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-chocolate.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>family</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-family.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>temperature</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-temperature.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>comfortable</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-comfortable.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>interesting</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-interesting.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>several</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-several.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>every</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-every.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>different</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-different.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>suppose</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-suppose.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>police</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-police.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>perhaps</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-perhaps.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>potato</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-potato.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>tonight</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-tonight.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>tomorrow</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-tomorrow.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>just now</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-just_now.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>the next day</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-the_next_day.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>last night fnl</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-last_night.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>best man fnl</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-best_man.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>first floor</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-first_floor.wav">Vealhurl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a></td></tr>
+<tr><td>old boy fnl</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-old_boy.wav">Flame, not lame</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>next door ssq</td><td><a href="https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Snowwsquire-next_door.wav">Snowwsquire</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>wouldn t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-wouldn&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>couldn t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-couldn&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>can t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-can&#x27;t.ogg">Dvortygirl</a></td><td>Public domain</td></tr>
+<tr><td>doesn t</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-doesn&#x27;t.ogg">Dvortygirl</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a></td></tr>
+<tr><td>don t know</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-don&#x27;t_know.ogg">Steve Shives</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+<tr><td>I don t know</td><td><a href="https://commons.wikimedia.org/wiki/File:En-us-I_don&#x27;t_know.ogg">Steve Shives</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0</a></td></tr>
+</tbody></table></details>
+<p>ページ：英語音声学（目白大学）授業資料</p>
+</footer>
+<script src="../config.js"></script>
+<script src="../speak/core.js?v=220c540e"></script>
+<script src="../speak/practice.js?v=409b336c"></script>
+<script>SP.practice({"page": "l10", "view": "spec", "sections": [{"title": "弱い母音の語", "lead": "お手本は公開ライセンスの1語ずつの辞書読みです。まず完全な形で、次に弱い母音を短くした会話の形で、の二通りで言います。短い形を作ること自体を目標にしません（教科書 1.1・3.1・3.7）。", "items": [{"id": "chocolate", "html": "chocolate", "text": "chocolate", "note": "チョコレート", "ctx": "", "check": "3音節 choc-o-late と 2音節 choc-late の両方で。-cl- の間に「コ」を入れない", "model": "audio/us_chocolate.mp3", "task": true, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "family", "html": "family", "text": "family", "note": "家族", "ctx": "", "check": "fam-i-ly と fam-ly の両方で。強勢は fam", "model": "audio/us_family.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "temperature", "html": "temperature", "text": "temperature", "note": "温度", "ctx": "", "check": "4音節と3音節（temp-ra-ture）の両方で。-pr- の間に母音を入れない", "model": "audio/us_temperature.mp3", "task": true, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "comfortable", "html": "comfortable", "text": "comfortable", "note": "快適な", "ctx": "", "check": "comf-ta-ble の3音節にしてよい。落ちるのは for の母音", "model": "audio/us_comfortable.mp3", "task": true, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "interesting", "html": "interesting", "text": "interesting", "note": "面白い", "ctx": "", "check": "in-tres-ting の3音節にしてよい。強勢は in", "model": "audio/us_interesting.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "several", "html": "several", "text": "several", "note": "いくつかの", "ctx": "", "check": "sev-ral の2音節にしてよい", "model": "audio/us_several.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "every", "html": "every", "text": "every", "note": "すべての", "ctx": "", "check": "ev-ry の2音節にしてよい", "model": "audio/us_every.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "different", "html": "different", "text": "different", "note": "違う", "ctx": "", "check": "dif-rent の2音節にしてよい", "model": "audio/us_different.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}]}, {"title": "語頭の弱い母音", "lead": "最初の母音には強勢がありません。ごく短くしてよいですが、強勢のある音節（-pose・-lice）をはっきり言って、語が分かるようにします（教科書 2.2・3.6）。", "items": [{"id": "suppose", "html": "suppose", "text": "suppose", "note": "思う", "ctx": "", "check": "su- をごく短く。-pose を強く長く", "model": "audio/us_suppose.mp3", "task": true, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "police", "html": "police", "text": "police", "note": "警察", "ctx": "", "check": "po- をごく短く。please と区別できるように -lice の母音を長く", "model": "audio/us_police.mp3", "task": true, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "perhaps", "html": "perhaps", "text": "perhaps", "note": "たぶん", "ctx": "", "check": "per- を短く。-haps を強く", "model": "audio/us_perhaps.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "potato", "html": "potato", "text": "potato", "note": "じゃがいも", "ctx": "", "check": "po- を短く。-ta- を強く", "model": "audio/us_potato.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "tonight", "html": "tonight", "text": "tonight", "note": "今夜", "ctx": "", "check": "to- を短く。-night を強く", "model": "audio/us_tonight.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "tomorrow", "html": "tomorrow", "text": "tomorrow", "note": "明日", "ctx": "", "check": "to- を短く。-mor- を強く", "model": "audio/us_tomorrow.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}]}, {"title": "/t/・/d/ をはさむ句", "lead": "子音にはさまれた /t/・/d/ を、まず全部の子音を意識して、次に会話の速さで言います。脱落を無理に作らず、語が聞き手に分かることを優先します（教科書 1.3・2.3・2.4・3.2）。", "items": [{"id": "just-now", "html": "just now", "text": "just now", "note": "たった今", "ctx": "", "check": "まず just の t まで言う。会話の速さでは t の破裂が弱くなってよい", "model": "audio/ll_just_now.mp3", "task": true, "area": "聞き手が回復できる範囲で弱める", "maxSec": 8}, {"id": "the-next-day", "html": "the next day", "text": "the next day", "note": "その翌日", "ctx": "", "check": "next の t は閉じるだけでよい。「ネクスト・デイ」と母音を入れない", "model": "audio/ll_the_next_day.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 8}, {"id": "last-night", "html": "last night", "text": "last night", "note": "昨夜", "ctx": "", "check": "last の t から night の n へ。t の後に母音を入れない", "model": "audio/ll_last_night_fnl.mp3", "task": true, "area": "聞き手が回復できる範囲で弱める", "maxSec": 8}, {"id": "best-man", "html": "best man", "text": "best man", "note": "新郎の付添人", "ctx": "", "check": "best の t から m へ", "model": "audio/ll_best_man_fnl.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 8}, {"id": "first-floor", "html": "first floor", "text": "first floor", "note": "1階", "ctx": "", "check": "first の t から f へ", "model": "audio/ll_first_floor.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 8}, {"id": "old-boy", "html": "old boy", "text": "old boy", "note": "やあ君", "ctx": "", "check": "old の d から b へ。「オールド」と d の後に母音を入れない", "model": "audio/ll_old_boy_fnl.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 8}, {"id": "next-door", "html": "next door", "text": "next door", "note": "隣の家", "ctx": "", "check": "next の t、door の d。子音の間に母音を入れない", "model": "audio/ll_next_door_ssq.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 8}]}, {"title": "否定の短縮形", "lead": "t が弱くなっても、否定は [n] と母音の長さで伝えます。肯定と取り違えられない言い方を目指します（教科書 1.5・2.3・3.4）。", "items": [{"id": "wouldn-t", "html": "wouldn&#x27;t", "text": "wouldn't", "note": "〜ないだろう", "ctx": "", "check": "d の後に母音を入れずに [n] へ。would と区別できるように", "model": "audio/us_wouldn_t.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "couldn-t", "html": "couldn&#x27;t", "text": "couldn't", "note": "〜できなかった", "ctx": "", "check": "could と区別できるように [n] をはっきり", "model": "audio/us_couldn_t.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "can-t", "html": "can&#x27;t", "text": "can't", "note": "できない", "ctx": "", "check": "can より母音を長めに。t は弱くてよい", "model": "audio/us_can_t.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "doesn-t", "html": "doesn&#x27;t", "text": "doesn't", "note": "〜しない", "ctx": "", "check": "z の後に母音を入れずに [n] へ", "model": "audio/us_doesn_t.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "don-t-know", "html": "don&#x27;t know", "text": "don't know", "note": "知らない", "ctx": "", "check": "don't の t は弱くてよい。[n] から know の [n] へつなぐ", "model": "audio/us_don_t_know.mp3", "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 8}, {"id": "i-don-t-know", "html": "I don&#x27;t know", "text": "I don't know", "note": "知らない", "ctx": "", "check": "I を軽く、don't know をまとまりで", "model": "audio/us_I_don_t_know.mp3", "task": true, "area": "聞き手が回復できる範囲で弱める", "maxSec": 8}]}, {"title": "文・句の中で", "lead": "お手本の録音はありません。*太字*が強く読む語。完全に近い読み、弱い母音や子音を短くした読み、会話的な読みの三段階で録音し、どの段階でも語と意味が分かるか確かめます（教科書 3.2・3.3・3.6・3.9）。", "items": [{"id": "kept-back", "html": "<b class=\"st\">kept</b> <b class=\"st\">back</b>", "text": "kept back", "note": "", "ctx": "", "check": "kept の t は閉じるだけでよい。p・t・b の間に母音を入れない", "model": null, "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "baked-bread", "html": "<b class=\"st\">baked</b> <b class=\"st\">bread</b>", "text": "baked bread", "note": "", "ctx": "", "check": "過去の -ed の [t] の手がかりを残す。bake bread にならないように", "model": null, "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "doesn-t-know", "html": "<b class=\"st\">doesn&#x27;t</b> <b class=\"st\">know</b>", "text": "doesn't know", "note": "", "ctx": "", "check": "does know と取り違えられないように [n] を残す", "model": null, "task": true, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "mustn-t-tell", "html": "<b class=\"st\">mustn&#x27;t</b> <b class=\"st\">tell</b>", "text": "mustn't tell", "note": "", "ctx": "", "check": "must の t は弱くてよい。[n] は残す", "model": null, "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "wouldn-t-go", "html": "<b class=\"st\">wouldn&#x27;t</b> <b class=\"st\">go</b>", "text": "wouldn't go", "note": "", "ctx": "", "check": "[n] を残して go へ", "model": null, "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 6}, {"id": "what-do-you-call-it", "html": "What do you <b class=\"st\">call</b> it?", "text": "What do you call it?", "note": "", "ctx": "", "check": "what do you を弱く速く。call を強く", "model": null, "task": true, "area": "聞き手が回復できる範囲で弱める", "maxSec": 8}, {"id": "call-him-tonight", "html": "<b class=\"st\">Call</b> him to<b class=\"st\">night</b>.", "text": "Call him tonight.", "note": "", "ctx": "", "check": "him の h が落ちて call him が [kɔːlɪm] になってよい。him が分かること", "model": null, "task": true, "area": "聞き手が回復できる範囲で弱める", "maxSec": 8}, {"id": "i-suppose-it-s-healthier", "html": "I <b class=\"st\">sup</b>pose it&#x27;s <b class=\"st\">health</b>ier.", "text": "I suppose it's healthier.", "note": "", "ctx": "", "check": "suppose の su- を短く。-pose を強く", "model": null, "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 8}, {"id": "i-ve-had-several-offers", "html": "I&#x27;ve had <b class=\"st\">sev</b>eral <b class=\"st\">of</b>fers.", "text": "I've had several offers.", "note": "", "ctx": "", "check": "several を2音節にしてよい", "model": null, "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 8}, {"id": "i-don-t-suppose-you-d-be-interested", "html": "I <b class=\"st\">don&#x27;t</b> <b class=\"st\">sup</b>pose you&#x27;d be <b class=\"st\">in</b>terested.", "text": "I don't suppose you'd be interested.", "note": "", "ctx": "", "check": "don't の t、interested の弱い母音。否定は伝わるように", "model": null, "task": false, "area": "聞き手が回復できる範囲で弱める", "maxSec": 10}]}], "task": {"testId": "l10-task", "title": "第10回 弱化と脱落の発音課題"}, "analysis": true});</script>
+</body></html>
