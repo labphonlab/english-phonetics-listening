@@ -1,12 +1,11 @@
 """第11回（イントネーションの型）の「聞いて練習」ページと聞き取りテストを作る。build_web.py の main() から呼ぶ。
 
 音声は ../lecture11/audio の公開ライセンス録音だけ（us_＝Wikimedia Commons の米音、ll_＝Lingua Libre）。深澤（2015）の文（fk_）は公開しない。
-us_fa1〜us_fa10 は Commons の Frank and Alice dialogue（パブリックドメイン）を句ごとに切り出したもの（切り出し位置は ../lecture11/_commons/dialogue_cuts.json）。
+us_fa6 は Commons の Frank and Alice dialogue（パブリックドメイン）から切り出したもの（切り出し位置は ../lecture11/_commons/dialogue_cuts.json）。
+範囲は授業スライドと同じ：上昇と下降、下降と下降上昇、文の種類ごとの傾向、並べるとき、核の語。スライドで扱わない区別（高い・低い、上昇下降）は問わない。
 上がる・下がるの正解は、録音の F0 を測って決めた（../lecture11/f0_measured.tsv）。動きが小さい録音・途中で線が切れて末尾が決められない録音は
-テストに使わない（MEASURED の assert で確かめる）。耳での判定はしていない。
-ˋ と ˎ、ˊ と ˏ の区別は話者の声域の取り方で変わり、ˆ と「山のある ˋ」は F0 だけでは分けられないので、どちらも問わない。
-問うのは「上がるか下がるか」「下がって終わるか、下がってから上がるか」「声がいちばん高い語」（最高点の語は MFA の語境界で確かめた。WORDS）だけ。
-2026-12-22 に専門家の目で点検し、問題を入れ替えて TEST_ID を l11-intonation-b にした（前の版の回答と混ぜない）。
+テストに使わない（MEASURED の assert で確かめる）。核の語は、最高点がその語にあり（WORDS、MFA の語境界）、その後は低いままの録音だけ（AFTER）。耳での判定はしていない。
+2026-12-22 に範囲を基本にしぼり、核の語を問う形に変えて TEST_ID を l11-intonation-c にした（前の版の回答と混ぜない）。
 第11回は発音練習・発音テストのページを作っていない（speak.html・record.html・analyze.html は無い）。
 """
 import csv, html, json, os, re, shutil, subprocess
@@ -19,8 +18,9 @@ L11 = os.path.join(ROOT, "lecture11")
 SEL = json.load(open(os.path.join(L11, "_commons", "selected.json")))
 CUTS = json.load(open(os.path.join(L11, "_commons", "dialogue_cuts.json")))
 MEASURED = {r["key"]: r for r in csv.DictReader(open(os.path.join(L11, "f0_measured.tsv")), delimiter="\t")}
-TEST_ID = "l11-intonation-b"
+TEST_ID = "l11-intonation-c"
 WORDS = json.load(open(os.path.join(L11, "f0_peak_words.json")))   # F0 の最高点がある語（MFA の語境界。../lecture11/tools/recheck_nuc.py）
+AFTER = json.load(open(os.path.join(L11, "f0_after_peak.json")))   # その語の後の最高の高さ（../lecture11/tools/check_nuc_test.py）
 LIC_URL = {"CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/deed.ja", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/deed.ja",
            "CC0": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja", "Public domain": ""}
 
@@ -97,79 +97,53 @@ def answer(text):
 END = [("ll_is_this_seat_taken_sp", "Is this seat taken?", "この席、空いていますか"), ("ll_please_speak_more_slowly_sp", "Please speak more slowly.", "もっとゆっくり話してください"),
        ("ll_are_you_OK_sp", "Are you OK?", "大丈夫ですか"), ("ll_I_m_afraid_not_sp", "I'm afraid not.", "残念ながら違います"),
        ("ll_we_have_company_sp", "We have company.", "お客さんが来た"), ("ll_may_I_pass_through_sp", "May I pass through?", "通ってもいいですか")]
-END2 = [("ll_excuse_me", "Excuse me.", "すみません"), ("ll_huh", "Huh?", "え？"), ("ll_such_is_life", "Such is life.", "人生そんなもの"), ("ll_like_it_or_not", "Like it or not…", "好むと好まざるとにかかわらず")]
-# 2 同じ Hello を4通りで（1.5・3.1）：EncycloPetey
-HELLO = [("us_hello_1", "Hello ①", "下がって上がる"), ("us_hello_2", "Hello ②", "低めから上がる"), ("us_hello_3", "Hello ③", "上がって少し下がる"), ("us_hello_4", "Hello ④", "上がって下がって上がる")]
-# 3 WH疑問文と Yes–No 疑問文（2.4・2.14）：Sapaa
-WHQ = [("ll_what_time_is_it_sp", "What time is it?", "何時ですか"), ("ll_how_do_you_mean_sp", "How do you mean?", "どういう意味？"), ("ll_what_day_is_today_sp", "What day is today?", "今日は何曜日？"),
-       ("ll_how_many_languages_do_you_speak_sp", "How many languages do you speak?", "何か国語を話しますか")]
-YN = [("ll_are_you_religious_sp", "Are you religious?", "信仰はありますか"), ("ll_I_beg_your_pardon_sp", "I beg your pardon?", "何とおっしゃいました？（聞き返し）")]
-# 4 向きが変わる音調（2.3）
-RF = [("ll_I_know_sp", "I know.", "そうなんだよ"), ("ll_oh_my_God_sp", "Oh my God.", "なんてこと")]
-FR2 = [("ll_in_my_opinion", "In my opinion…", "私の考えでは…"), ("ll_see_you_soon", "See you soon.", "またね"), ("ll_is_that_so", "Is that so?", "そうなの？")]
-# 5 並べるとき・選ぶとき（2.3 のリスト）
-LIST1 = [("ll_on_your_mark_get_set_go", "On your mark, get set, go.", "位置について、用意、どん")]
-LIST2 = [("us_Which_do_you_like_better_reading_or_watching_TV", "Which do you like better, reading or watching TV?", "読書とテレビ、どちらが好き？"),
-         ("us_Do_you_watch_the_news_on_TV_or_read_newspapers", "Do you watch the news on TV or read newspapers?", "ニュースはテレビで見る？ 新聞で読む？")]
-# 6 どの語に核がある？（2.2）
+# 2 下がって終わるか、もう一度上がるか（1.3・2.3）：Hello は EncycloPetey、ほかは Vealhurl
+HELLO = [("us_hello_2", "Hello ①", "上がって終わる（上昇）"), ("us_hello_1", "Hello ②", "下がって上がる（下降上昇）")]
+FALL = [("ll_excuse_me", "Excuse me.", "すみません"), ("ll_such_is_life", "Such is life.", "人生そんなもの")]
+FR = [("ll_in_my_opinion", "In my opinion…", "私の考えでは…"), ("ll_see_you_soon", "See you soon.", "またね")]
+# 3 疑問文（2.4）：Sapaa
+WHQ = [("ll_how_do_you_mean_sp", "How do you mean?", "どういう意味？"), ("ll_what_day_is_today_sp", "What day is today?", "今日は何曜日？"),
+       ("ll_how_many_languages_do_you_speak_sp", "How many languages do you speak?", "何か国語を話しますか"), ("ll_I_beg_your_pardon_sp", "I beg your pardon?", "何とおっしゃいました？")]
+# 4 並べるとき・選ぶとき（2.3）
+LIST = [("ll_on_your_mark_get_set_go", "On your mark, get set, go.", "位置について、用意、どん"), ("us_Which_do_you_like_better_reading_or_watching_TV", "Which do you like better, reading or watching TV?", "読書とテレビ、どちらが好き？")]
+# 5 核の語（2.2）
 NUC = [("us_What_are_your_favorite_board_games", "What are your favorite board games?", "好きなボードゲームは？"), ("ll_what_did_I_tell_you", "What did I tell you?", "だから言ったでしょう")]
-# 7 会話（3.3）
-TALK = [("us_fa1", "Hello, Alice! How are you?", "F：やあ、アリス。元気？"), ("us_fa2", "Hello, Frank!", "A：こんにちは、フランク"), ("us_fa3", "I'm good.", "A：元気よ"), ("us_fa4", "How are you doing?", "A：あなたこそ、元気？"),
-        ("us_fa5", "I'm doing well, thanks.", "F：元気だよ、ありがとう"), ("us_fa6", "Would you like to go see a movie tonight?", "F：今夜、映画に行かない？"), ("us_fa7", "No, thank you.", "A：いいえ、けっこう"),
-        ("us_fa8", "I'm going to watch a documentary on TV tonight.", "A：今夜はテレビで記録映画を見るの"), ("us_fa9", "Oh, okay.", "F：ああ、わかった"), ("us_fa10", "Bye, Alice.", "F：じゃあね、アリス")]
 
 
 def body():
     o = []
-    o.append('<section id="end"><h2><span class="no">1</span>句の終わりは、上がる？ 下がる？</h2>')
-    o.append('<p class="lead">声の高さは、ひとまとまり（句）の中でいちばん際立つ音節（<b>核</b>）から大きく動きます。まず、終わりが上がるか下がるかだけを聞きましょう。'
-             '指で空中に線を描きながら聞くと、分かりやすくなります（教科書 1.1・1.2・2.3・2.4）。</p><div class="card">')
-    o.append('<h3>話者A（Sapaa さん）</h3>' + row(END) + answer("上がる ↗：Is this seat taken?／Are you OK?／May I pass through?<br>下がる ↘：Please speak more slowly.／I'm afraid not.／We have company."))
-    o.append('<h3 class="mt">話者B（Vealhurl さん）</h3>' + row(END2) + answer("上がる ↗：Huh?／Like it or not…<br>下がる ↘：Excuse me.／Such is life."))
-    o.append('</div><div class="point"><b>ポイント</b>高い・低いは、その人の声の中で考える。ほかの人の高さと比べない。</div></section>')
+    o.append('<section id="end"><h2><span class="no">1</span>終わりは、上がる？ 下がる？</h2>')
+    o.append('<p class="lead">1人の話者（Sapaa さん）の声です。指で空中に線を描きながら聞き、答えを決めてから確かめましょう（教科書 1.1・1.2）。</p><div class="card">')
+    o.append(row(END) + answer("上がる（上昇 ˊ）：Is this seat taken?／Are you OK?／May I pass through?<br>下がる（下降 ˋ）：Please speak more slowly.／I'm afraid not.／We have company."))
+    o.append('</div><div class="point"><b>ポイント</b>まず、句の終わりだけを聞く。</div></section>')
 
-    o.append('<section id="hello"><h2><span class="no">2</span>同じ Hello を4通りで</h2>')
-    o.append('<p class="lead">1人の話者が、Hello を4通りの高さの動きで言っています。語は同じなので、高さの動きの違いに集中できます（教科書 1.5・3.1）。</p><div class="card">')
-    o.append(row(HELLO))
-    o.append('<h3 class="mt">どっちが流れた？</h3>' + pair("us_hello_2", "Hello ②", "上がって終わる", "us_hello_3", "Hello ③", "下がって終わる") + pair("us_hello_2", "Hello ②", "低めから上がる", "us_hello_4", "Hello ④", "上がって下がって上がる"))
-    o.append('<details><summary>声の高さの図（F0）を見る</summary><img class="f0" src="img/f0_hello.png" alt="Hello 4通りの F0 曲線。①は約195から115 Hz へ下がり215 Hz へ上がる。②は約155から120 Hz へ下がった後245 Hz へ上がる。③は約110から180 Hz へ上がり145 Hz 前後へ下がる。④は約210 Hz まで上がり、115 Hz へ下がって、また205 Hz へ上がる">'
-             '<p>横軸は時間（秒）、縦軸は声の高さ F0（Hz）。録音を Praat で測ったものです。先に耳で聞き、それから図と比べましょう。</p></details>')
-    o.append('<p class="sub">どれも EncycloPetey さん（アメリカ英語）の録音です。</p></div>')
-    o.append('<div class="point"><b>ポイント</b>短い発話ほど、音調の形がはっきり分かる。</div></section>')
+    o.append('<section id="turn"><h2><span class="no">2</span>下がった後、もう一度上がる？</h2>')
+    o.append('<p class="lead">下がってから、最後にもう一度上がる型を<b>下降上昇 ˇ</b>と呼びます（教科書 1.3・2.3）。</p><div class="card">')
+    o.append('<h3>同じ Hello で比べる</h3>' + pair("us_hello_2", "Hello ①", "上昇 ˊ", "us_hello_1", "Hello ②", "下降上昇 ˇ"))
+    o.append('<details><summary>声の高さの線を見る</summary><img class="f0" src="img/f0_hello.png" alt="Hello 2通りの声の高さの線。①は低い所から大きく上がる。②は高い所から下がって、また上がる">'
+             '<p>線が上がれば、声が高くなります。先に耳で聞いてから見ましょう。</p></details>')
+    o.append('<h3 class="mt">下がって終わる（下降 ˋ）</h3>' + row(FALL) + '<h3 class="mt">下がって、もう一度上がる（下降上昇 ˇ）</h3>' + row(FR))
+    o.append('<p class="sub">Hello は EncycloPetey さん、ほかの4つは Vealhurl さんの声です。</p></div>')
+    o.append('<div class="point"><b>ポイント</b>下降は「言い切り」、下降上昇は「まだ続きがある」と聞こえやすい。</div></section>')
 
-    o.append('<section id="turn"><h2><span class="no">3</span>途中で向きが変わる音調</h2>')
-    o.append('<p class="lead">上がってから下がる動きと、下がってから上がる動き（下降上昇）です。1組めは Sapaa さん、2組めは Vealhurl さんの声です（教科書 2.3）。</p><div class="card">')
-    o.append('<h3>上がって、下がる</h3>' + row(RF) + '<h3 class="mt">下がって、上がる</h3>' + row(FR2))
-    o.append('<p class="sub">下降上昇は「まだ続きがある」「けれども…」という含みでよく使われますが、いつもその意味になるわけではありません。'
-             '上がって下がる動きは「上昇下降」のことも、山が少し遅い「下降」のこともあります。高さの図だけでは決められません。</p></div>')
-    o.append('<div class="point"><b>ポイント</b>音調の名前は「核からの動き」の名前。気持ちの名前ではない。</div></section>')
+    o.append('<section id="q"><h2><span class="no">3</span>疑問文は、いつも上がる？</h2>')
+    o.append('<p class="lead">WH疑問文は下降が多いと言われます。1つずつ予想してから聞きましょう。1と同じ Sapaa さんの声です（教科書 2.4）。</p><div class="card">')
+    o.append(row(WHQ) + answer("下がる ˋ：How do you mean?／How many languages do you speak?<br>上がる ˊ：What day is today?／I beg your pardon?（聞き返し。下げると「すみません」というおわびになる）"))
+    o.append('</div><div class="point"><b>ポイント</b>「WH疑問文は下降」は目安。上げて言うこともある。</div></section>')
 
-    o.append('<section id="q"><h2><span class="no">4</span>疑問文は、いつも上がる？</h2>')
-    o.append('<p class="lead">WH疑問文は下降が多く、Yes–No 疑問文は上昇が多い、と言われます。同じ話者（Sapaa さん）の録音で確かめましょう。'
-             '予想してから聞いてください（教科書 2.4・2.14）。</p><div class="card">')
-    o.append('<h3>WH疑問文</h3>' + row(WHQ) + answer("上がる ↗：What time is it?／What day is today?<br>下がる ↘：How do you mean?／How many languages do you speak?"))
-    o.append('<h3 class="mt">Yes–No 疑問文と聞き返し</h3>' + row(YN) + answer("どちらも上がる ↗。I beg your pardon は、下がると「すみません」というおわびになります。"))
-    o.append('</div><div class="point"><b>ポイント</b>同じ人でも、WH疑問文を上げたり下げたりする。文の形だけで音調は決まらない。</div></section>')
+    o.append('<section id="list"><h2><span class="no">4</span>並べるとき、選ぶとき</h2>')
+    o.append('<p class="lead">どこで上がり、どこで下がるかを聞きましょう（教科書 2.3）。</p><div class="card">')
+    o.append(row(LIST, same=False) + answer("mark ˊ → set ˊ → go ˋ<br>reading ˊ → watching TV ˋ"))
+    o.append('<p class="sub">話者は順に Vealhurl さん、DroEsperanto さんです。</p></div>')
+    o.append('<div class="point"><b>ポイント</b>続く所で上がり、最後で下がる。</div></section>')
 
-    o.append('<section id="list"><h2><span class="no">5</span>並べるとき、選ぶとき</h2>')
-    o.append('<p class="lead">続きがある所は上がり、最後は下がります。mark ↗、set ↗、go ↘。reading ↗ or watching TV ↘（教科書 2.3）。</p><div class="card">')
-    o.append(row(LIST1 + LIST2, same=False))
-    o.append('<p class="sub">1つ目は Vealhurl さん、2つ目と3つ目は DroEsperanto さん（アメリカ英語）の録音です。3つ目は TV ↗ or read newspapers ↘。</p></div>')
-    o.append('<div class="point"><b>ポイント</b>まとまり（句）ごとに、核と音調が1つずつある。</div></section>')
-
-    o.append('<section id="nuc"><h2><span class="no">6</span>どの語に核がある？</h2>')
-    o.append('<p class="lead">核は、句の中でいちばん際立つ音節です。ここにある2つの文では、声がいちばん高くなって、そこから大きく下がる所が手がかりになります（教科書 2.2）。</p><div class="card">')
+    o.append('<section id="nuc"><h2><span class="no">5</span>核はどの語？</h2>')
+    o.append('<p class="lead"><b>核</b>は、いちばん際立つ音節です。声が大きく動き始める語をさがしましょう。その語の後は、低いまま終わります（教科書 2.2）。</p><div class="card">')
     o.append(row(NUC, same=False) + answer("What are your favorite <b>BOARD</b> games?／What did I <b>TELL</b> you?"))
-    o.append('<p class="sub">話者は順に DroEsperanto さん、Vealhurl さんです。いつも最高点が核になるわけではありません。文の始めの方が高いことも、よくあります（教科書 2.8）。</p></div>')
-    o.append('<div class="point"><b>ポイント</b>核は文の最後の語とは限らない。games や you の前に来ている。</div></section>')
-
-    o.append('<section id="talk"><h2><span class="no">7</span>会話の中で</h2>')
-    o.append('<p class="lead">Frank（F）と Alice（A）の会話です。1つずつ聞いて、どの語で声が大きく動くか、終わりが上がるか下がるかを書きとりましょう（教科書 3.3・3.12）。</p><div class="card">')
-    o.append(row(TALK, same=False) + answer("How are you? ↘／How are <b>YOU</b> doing? ↘（相手に聞き返すので you が高い）／…see a <b>MOV</b>ie tonight? ↘（Yes–No 疑問文だが下がる）／…on T<b>V</b> tonight. ↘"))
-    o.append('<p class="sub">アメリカ英語の会話の録音を、句ごとに切り出しました。</p></div>')
-    o.append('<div class="point"><b>ポイント</b>句に分ける → 核を決める → 核からの動きを聞く、の順に。</div>')
-    o.append('<p class="notes">授業スライドの文（What\'s the time?・That\'s OK. など、深澤 2015 の音声）は、著作権の都合で授業中だけ再生します。'
-             'このページは、公開ライセンスの録音で同じ型を練習します。上がる・下がるの答えは、録音の F0（声の高さ）を測って決めました。</p></section>')
+    o.append('<p class="sub">話者は順に DroEsperanto さん、Vealhurl さんです。</p></div>')
+    o.append('<div class="point"><b>ポイント</b>核は、最後の語とは限らない。</div>')
+    o.append('<p class="notes">授業スライドの音声（深澤 2015）は、著作権の都合で授業中だけ再生します。このページは、公開ライセンスの録音で同じ型を練習します。'
+             '答えは、録音の声の高さ（F0）を測って決めました。</p></section>')
     return "\n".join(o)
 
 
@@ -212,7 +186,7 @@ def pick(k, sec, contrast, word, ask, opts, ans):
 def test_items():
     its = []
     # 1) 終わりは上がるか下がるか：すべて同じ話者（Sapaa）。最後の動きが 5 半音以上のものだけ（始まりは MFA の核母音）
-    UD = ["上がる ↗", "下がる ↘"]
+    UD = ["上がる ˊ", "下がる ˋ"]
     for k, w, up in (("ll_is_this_seat_taken_sp", "is this seat taken", 1), ("ll_how_many_languages_do_you_speak_sp", "how many languages do you speak", 0), ("ll_what_time_is_it_sp", "what time is it", 1),
                      ("ll_I_know_sp", "I know", 0), ("ll_how_do_you_mean_sp", "how do you mean", 0), ("ll_are_you_religious_sp", "are you religious", 1),
                      ("ll_oh_my_God_sp", "oh my God", 0), ("ll_what_day_is_today_sp", "what day is today", 1), ("ll_we_have_company_sp", "we have company", 0), ("ll_I_beg_your_pardon_sp", "I beg your pardon", 1)):
@@ -221,19 +195,20 @@ def test_items():
         assert (st(p[-2], p[-1]) >= 5) if up else (st(p[-2], p[-1]) <= -5), (k, p)
         its.append(pick(k, "句末の動き", "上昇 / 下降", w, "終わりは上がる？ 下がる？", UD, UD[1 - up]))
     # 2) 終わり方の形：すべて同じ話者（Vealhurl）。下降だけか、下がってから 5 半音以上上がるか（測定表の shape と一致）
-    SH = ["下がって終わる", "下がってから、上がって終わる"]
+    SH = ["下がって終わる ˋ", "下がって、もう一度上がる ˇ"]
     for k, w, ans in (("ll_in_my_opinion", "in my opinion", 1), ("ll_excuse_me", "excuse me", 0), ("ll_is_that_so", "is that so", 1), ("ll_what_if", "what if", 0)):
         assert who(k) == "Vealhurl" and MEASURED[k]["shape"] in (("下降", "下降（始めに山）"), ("下降上昇",))[ans], (k, who(k), MEASURED[k]["shape"])
         p = [float(x) for x in MEASURED[k]["path"].split("→")]
         assert (st(p[-2], p[-1]) >= 5 and st(p[-3], p[-2]) <= -5) if ans else st(p[-2], p[-1]) <= -5, (k, p)
-        its.append(pick(k, "動きの形", "下降 / 下降上昇", w, "終わり方は、どっちの形？", SH, SH[ans]))
-    # 3) 声がいちばん高い語：F0 の最高点がその語の中にある（WORDS）。「核」とは呼ばない（最高点と核は別のものなので）
+        its.append(pick(k, "動きの形", "下降 / 下降上昇", w, "終わり方は、どっち？", SH, SH[ans]))
+    # 3) 核の語：F0 の最高点がその語の中にあり（WORDS）、そこから下がった後は最高点の 75% より上に戻らない（AFTER）＝最後の大きな動きがその語で始まる
     for k, w, opts, ans in (("us_What_TV_shows_do_you_like_to_watch", "what TV shows do you like to watch", ("TV", "like", "watch"), "TV"), ("us_What_are_your_favorite_board_games", "what are your favorite board games", ("what", "board", "games"), "board"),
                             ("us_fa6", "would you like to go see a movie tonight", ("like", "movie", "tonight"), "movie"), ("ll_what_did_I_tell_you", "what did I tell you", ("what", "tell", "you"), "tell"),
                             ("us_What_kind_of_films_do_you_like_best", "what kind of films do you like best", ("kind", "films", "best"), "films")):
         q = WORDS[k]
         assert q["word"].lower() == ans.lower() and q["word_start"] + .03 <= q["t"] <= q["word_end"] - .03, (k, q)   # 最高点が語の境目に近い録音は使わない
-        its.append(pick(k, "いちばん高い語", " / ".join(opts), w, "声がいちばん高くなり、そこから大きく下がる語は？", opts, ans))
+        assert AFTER[k]["ratio"] <= .75, (k, AFTER[k])
+        its.append(pick(k, "核の語", " / ".join(opts), w, "核（いちばん際立つ所）はどの語？", opts, ans))
     return its
 
 
@@ -254,15 +229,17 @@ def build(PAGE, CSS, JS):
         subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", path(k), "-map_metadata", "-1", "-c:a", "copy", "-write_xing", "0", os.path.join(ad, k + ".mp3")], check=True)
     page = (PAGE.replace("英語音声学　第3回", "英語音声学　第11回").replace("子音を聞いて練習", "イントネーションを聞いて練習")
             .replace('<a href="#s31">3.1 語対</a><a href="#s32">3.2 文脈</a>',
-                     '<a href="#end">句末</a><a href="#hello">Hello</a><a href="#turn">向き</a><a href="#q">疑問文</a><a href="#list">並べる</a><a href="#nuc">核</a><a href="#talk">会話</a>')
+                     '<a href="#end">上がる・下がる</a><a href="#turn">もう一度上がる</a><a href="#q">疑問文</a><a href="#list">並べる</a><a href="#nuc">核</a>')
             .replace("{body}", b).replace("{credits}", credits()).replace("{n}", str(len(USED))).replace("{css}", CSS + EXTRA_CSS).replace("{js}", JS))
     link = '<a href="speak.html">話して練習</a>'   # この回には発音練習のページが無いので、共通の枠のリンクを外す
     assert link in page
     page = page.replace(link, '<a href="test.html">テスト</a>')
-    assert "speak.html" not in page and "第11回" in page and "#hello" in page and "fk_" not in page
+    assert "speak.html" not in page and "第11回" in page and "#turn" in page and "fk_" not in page
     open(os.path.join(d, "index.html"), "w").write(page)
-    intro = "流れた文を聞いて、終わりが上がるか下がるか、動きの形、声がいちばん高くなる語を選びます。"
+    intro = "流れた文を聞いて、終わりが上がるか下がるか、もう一度上がるか、核がどの語にあるかを選びます。"
     t = test_page.render(its, TEST_ID, "第11回", "イントネーションの聞き取りテスト", intro)
+    assert t.count("</b>（答え ") == 1
+    t = t.replace("</b>（答え ", "</b>（あなたの答え ")   # 太字が正解、かっこの中が受講者の答え。正解と読みちがえないように
     assert "fk_" not in t
     open(os.path.join(d, "test.html"), "w").write(t)
     print("lecture11:", len(USED), "files,", len(its), "test items")
